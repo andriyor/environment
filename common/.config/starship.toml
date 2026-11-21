@@ -2,6 +2,13 @@
 add_newline = true
 command_timeout = 500
 
+[custom.github_account]
+command = "gh auth status --active --no-refresh --hostname github.com --json hosts --jq '.hosts[\"github.com\"][] | select(.active) | .login'"
+when = "command -v gh"
+format = "[$symbol$output]($style) "
+symbol = "gh: "
+style = "bold cyan"
+
 # Show only the branch; full git status is the usual bottleneck
 [git_status]
 disabled = true
