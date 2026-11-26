@@ -83,8 +83,8 @@ services:
 
   # Adult scene/movie manager (Radarr-based v3): searches via prowlarr, downloads via qbittorrent.
   # Same /data + /ndata paths as qbittorrent so download paths match. Library is
-  # /ndata/porn (what stash scans); downloads go to /ndata/downloads/whisparr on the
-  # same disk so imports hardlink instead of copying.
+  # /ndata/porn (what stash scans); qBittorrent's "whisparr" category also saves straight
+  # into /ndata/porn, so imports hardlink within the library dir.
   whisparr:
     image: ghcr.io/hotio/whisparr:v3
     container_name: whisparr
