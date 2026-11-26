@@ -46,3 +46,27 @@ services:
       - AUTH_ADMIN_PASSWORD=${NEXTEXPLORER_ADMIN_PASSWORD}
       - TERMINAL_ENABLED=false # defaults to true = root shell in the browser
     restart: unless-stopped
+
+  # d0ugal/glisk — DaisyDisk-style sunburst of disk usage, one per root.
+  # Full scan nightly at SCAN_HOUR on one throttled thread; rescan button in the UI.
+  glisk:
+    # andriyor/glisk fork with "open in file manager"; built locally from ~/apps/glisk
+    # (docker build -t glisk:open-url ~/apps/glisk). Back to ghcr.io/d0ugal/glisk once merged upstream.
+    image: glisk:open-url
+    pull_policy: never
+    container_name: glisk
+    user: root # read every file under the roots
+    read_only: true
+    ports:
+      - 8089:8080
+    volumes:
+      - ./glisk:/cache # per-root <id>.json.gz scan caches
+      - /mnt/storage:/data/storage:ro
+      - /mnt/nas_data:/data/nas_data:ro
+    environment:
+      - GLISK_PASSWORD=${GLISK_PASSWORD} # required, refuses to start without it
+      - ROOTS=/data/storage,/data/nas_data
+      # right-click / inspector link into filebrowser; source names differ from glisk ids
+      - OPEN_URL_STORAGE=http://raspberrypi.local:9090/files/storage/{path}
+      - OPEN_URL_NAS_DATA=http://raspberrypi.local:9090/files/nas/{path}
+    restart: unless-stopped
