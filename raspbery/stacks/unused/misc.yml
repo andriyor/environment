@@ -75,6 +75,18 @@ services:
       - 8097:80
     restart: unless-stopped
 
+  # Matter controller backend used by Home Assistant
+  matter-server:
+    container_name: matter-server
+    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    network_mode: host
+    restart: unless-stopped
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - ../../matter:/data
+    command: --primary-interface eth0
+
 volumes:
   portainer_data:
   adguard:

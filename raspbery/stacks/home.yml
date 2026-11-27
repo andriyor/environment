@@ -1,6 +1,6 @@
-# Home automation: Home Assistant, Matter, and its history/dashboards
+# Home automation: Home Assistant and its history/dashboards
 services:
-  # Home automation hub (Zigbee dongle via /dev, Matter via matter-server)
+  # Home automation hub (Zigbee dongle via /dev)
   homeassistant:
     container_name: homeassistant
     image: ghcr.io/home-assistant/home-assistant:stable
@@ -15,18 +15,6 @@ services:
     restart: unless-stopped
     network_mode: host
     privileged: true
-
-  # Matter controller backend used by Home Assistant
-  matter-server:
-    container_name: matter-server
-    image: ghcr.io/home-assistant-libs/python-matter-server:stable
-    network_mode: host
-    restart: unless-stopped
-    security_opt:
-      - apparmor:unconfined
-    volumes:
-      - ./matter:/data
-    command: --primary-interface eth0
 
   # Time-series DB for Home Assistant long-term history
   influxdb:

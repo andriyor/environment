@@ -42,16 +42,16 @@ everything from this folder as before: `docker compose up -d`,
 - Act on one stack by its service list:
   `docker compose pull $(docker compose -f stacks/arr.yml config --services)`.
 - `stacks/unused/` holds standalone stacks not in use (elastic, kafka,
-  monitoring, nextcloud, and `misc.yml` with kavita, seerr, nocodb, portainer,
-  open-webui, fladder), not included. Run one with `docker compose -f stacks/unused/kafka.yml up -d`;
+  monitoring, nextcloud, firefly, keepard, and `misc.yml` with kavita, seerr, nocodb, portainer,
+  open-webui, fladder, matter-server), not included. Run one with `docker compose -f stacks/unused/kafka.yml up -d`;
   its project is then named `unused`, so pass `-p raspbery` to reuse the old
   `raspbery_*` volumes (it will warn about orphans — never add
   `--remove-orphans` there, it would stop the whole main stack).
 
 ## Healthchecks
 
-Only images that ship their own `HEALTHCHECK` have one (jellyfin, firefly,
-karakeep, keepard, filebrowser, nextexplorer, shelfmark, mtproto-proxy), plus
+Only images that ship their own `HEALTHCHECK` have one (jellyfin,
+karakeep, filebrowser, nextexplorer, shelfmark, mtproto-proxy), plus
 `keepard-db` because `keepard` waits on it with `condition: service_healthy`.
 Adding one to every service was tried and reverted (Nov 2026):
 
@@ -152,7 +152,7 @@ backend start, so snapshot the `securo_pgdata` volume first.
 # Keepard
 
 [sars/keepard](https://github.com/sars/keepard): self-hosted spending tracker
-that imports monobank through its personal API. In `stacks/finance.yml`:
+that imports monobank through its personal API. In `stacks/unused/keepard.yml` (not in use):
 `keepard-db` (postgres), `keepard` (dashboard, built from the `lan-hosts`
 branch of my fork [andriyor/keepard](https://github.com/andriyor/keepard/tree/lan-hosts),
 compiled on the Pi) and `keepard-sync`, a loop that replaces upstream's systemd
@@ -210,7 +210,7 @@ echo monobank-rodion | sudo tee keepard/config/schedules/monobank-rodion.enabled
 sudo chmod 644 keepard/config/local-restore-verified keepard/config/schedules/monobank-rodion.enabled
 ```
 
-Start: `docker compose up -d --build keepard keepard-db keepard-sync`. The
+Start: `docker compose -p raspbery -f stacks/unused/keepard.yml up -d --build keepard keepard-db keepard-sync`. The
 first build compiles TypeScript on the Pi and takes a while.
 
 Open http://192.168.1.65:3300. Upstream accepts only Host `localhost:3300` or
@@ -231,19 +231,19 @@ latch by hand — that hides the evidence the auto-recovery looks for
 Previous years, once (monobank allows one request a minute, so pause the loop):
 
 ```bash
-docker compose stop keepard-sync
-docker compose run --rm keepard-sync node dist/src/backfill-cli.js monobank rodion 2020-01-01 2026-11-04
-docker compose start keepard-sync
+docker compose -p raspbery -f stacks/unused/keepard.yml stop keepard-sync
+docker compose -p raspbery -f stacks/unused/keepard.yml run --rm keepard-sync node dist/src/backfill-cli.js monobank rodion 2020-01-01 2026-11-04
+docker compose -p raspbery -f stacks/unused/keepard.yml start keepard-sync
 ```
 
-Logs: `docker compose logs -f keepard-sync`; `"result":"disabled"` means a
+Logs: `docker compose -p raspbery -f stacks/unused/keepard.yml logs -f keepard-sync`; `"result":"disabled"` means a
 marker above is missing or not root-owned.
 
 
 # Firefly III
 
 [firefly-iii](https://github.com/firefly-iii/firefly-iii) on http://192.168.1.65:8085,
-in `stacks/finance.yml`. The image is the release `fireflyiii/core:version-6.7.9`
+in `stacks/unused/firefly.yml` (not in use). The image is the release `fireflyiii/core:version-6.7.9`
 with 3 files of my dashboard currency switcher
 ([andriyor/firefly-iii `currency-switch`](https://github.com/andriyor/firefly-iii/tree/currency-switch),
 issue firefly-iii#13160) downloaded over it, so nothing is compiled on the Pi.
@@ -269,14 +269,14 @@ DB_CONNECTION=sqlite
 ENABLE_EXCHANGE_RATES=true
 ENABLE_EXTERNAL_RATES=true
 EOF
-docker compose up -d --build firefly firefly-cron
+docker compose -p raspbery -f stacks/unused/firefly.yml up -d --build firefly firefly-cron
 ```
 
 `APP_KEY` encrypts data: keep it, a new one makes the database unreadable.
 Open the URL and register; the first account is the admin.
 
 Update the switcher after pushing to the branch:
-`docker compose build --no-cache firefly && docker compose up -d firefly`.
+`docker compose -p raspbery -f stacks/unused/firefly.yml build --no-cache firefly && docker compose -p raspbery -f stacks/unused/firefly.yml up -d firefly`.
 
 
 # Runway Budget

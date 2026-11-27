@@ -1,5 +1,6 @@
+# Not in use. Standalone, not included from docker-compose.yml; run with -p raspbery.
 # Finance: keepard (sars/keepard), self-hosted spending tracker with monobank import.
-# Config and credentials live in ./keepard/config, mounted read-only as
+# Config and credentials live in ../../keepard/config, mounted read-only as
 # /etc/private-finances, the path keepard reads. Setup: README "Keepard".
 x-keepard: &keepard
   image: keepard:local
@@ -11,13 +12,13 @@ x-keepard: &keepard
     - ALL
   security_opt:
     - no-new-privileges:true
-  env_file: ./keepard/config/app.env
+  env_file: ../../keepard/config/app.env
   environment:
     CREDENTIALS_DIRECTORY: /etc/private-finances/credentials
     ENABLEBANKING_SESSION_DIRECTORY: /var/lib/private-finances-consent
   volumes:
-    - ./keepard/config:/etc/private-finances:ro
-    - ./keepard/state/consent:/var/lib/private-finances-consent
+    - ../../keepard/config:/etc/private-finances:ro
+    - ../../keepard/state/consent:/var/lib/private-finances-consent
   depends_on:
     keepard-db:
       condition: service_healthy
@@ -27,7 +28,7 @@ services:
   keepard-db:
     container_name: keepard-db
     image: postgres:16
-    env_file: ./keepard/config/db.env # POSTGRES_PASSWORD, same as in DATABASE_URL
+    env_file: ../../keepard/config/db.env # POSTGRES_PASSWORD, same as in DATABASE_URL
     environment:
       POSTGRES_USER: private-finances
       POSTGRES_DB: private_finances
@@ -67,9 +68,9 @@ services:
     healthcheck:
       disable: true
     volumes:
-      - ./keepard/config:/etc/private-finances:ro
-      - ./keepard/state/consent:/var/lib/private-finances-consent
-      - ./keepard/state/sync:/var/lib/private-finances-sync
+      - ../../keepard/config:/etc/private-finances:ro
+      - ../../keepard/state/consent:/var/lib/private-finances-consent
+      - ../../keepard/state/sync:/var/lib/private-finances-sync
     command:
       - sh
       - -c
@@ -80,47 +81,5 @@ services:
           sleep 3600
         done
 
-  # Firefly III v6.7.9 with the dashboard currency switcher from my fork
-  # (andriyor/firefly-iii, branch currency-switch) copied over the release image.
-  # ponytail: overlays 3 files on a pinned release; rebase the branch before bumping the tag.
-  firefly:
-    container_name: firefly
-    image: firefly:currency-switch
-    build:
-      context: ./firefly
-      dockerfile_inline: |
-        FROM fireflyiii/core:version-6.7.9
-        ARG SRC=https://raw.githubusercontent.com/andriyor/firefly-iii/currency-switch
-        ADD --chown=www-data:www-data --chmod=644 $${SRC}/app/Http/Controllers/HomeController.php /var/www/html/app/Http/Controllers/HomeController.php
-        ADD --chown=www-data:www-data --chmod=644 $${SRC}/resources/views/index.blade.php /var/www/html/resources/views/index.blade.php
-        ADD --chown=www-data:www-data --chmod=644 $${SRC}/resources/lang/en_US/firefly.php /var/www/html/resources/lang/en_US/firefly.php
-    stop_signal: SIGINT
-    env_file: ./firefly/.env
-    volumes:
-      - firefly-upload:/var/www/html/storage/upload
-      - firefly-database:/var/www/html/storage/database # SQLite
-    ports:
-      - "8085:8080"
-    restart: unless-stopped
-
-  # Daily cron call: recurring transactions, exchange-rate downloads.
-  firefly-cron:
-    container_name: firefly-cron
-    image: alpine
-    env_file: ./firefly/.env
-    init: true
-    command:
-      - sh
-      - -c
-      - >-
-        apk add tzdata && (ln -s /usr/share/zoneinfo/$$TZ /etc/localtime || true) &&
-        echo "0 3 * * * wget -qO- http://firefly:8080/api/v1/cron/$$STATIC_CRON_TOKEN;echo" | crontab - &&
-        exec crond -f -L /dev/stdout
-    depends_on:
-      - firefly
-    restart: unless-stopped
-
 volumes:
   keepard-pgdata:
-  firefly-upload:
-  firefly-database:
