@@ -28,6 +28,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
+      - DOTNET_GCConserveMemory=9 # compact the heap harder to save RAM on the Pi
     volumes:
       - ./prowlarr-config:/config
     ports:
@@ -58,6 +59,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
+      - DOTNET_GCConserveMemory=9 # compact the heap harder to save RAM on the Pi
     volumes:
       - ./radarr/data:/config
       - /mnt/storage:/data
@@ -73,6 +75,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Kyiv
+      - DOTNET_GCConserveMemory=9 # compact the heap harder to save RAM on the Pi
     volumes:
       - ./lidarr-config:/config
       - /mnt/storage/music:/music
@@ -93,6 +96,7 @@ services:
       - PGID=1000
       - UMASK=002
       - TZ=Etc/UTC
+      - DOTNET_GCConserveMemory=9 # compact the heap harder to save RAM on the Pi
     volumes:
       - ./whisparr-config:/config
       - /mnt/storage:/data
