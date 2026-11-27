@@ -42,7 +42,7 @@ everything from this folder as before: `docker compose up -d`,
 - Act on one stack by its service list:
   `docker compose pull $(docker compose -f stacks/arr.yml config --services)`.
 - `stacks/unused/` holds standalone stacks not in use (elastic, kafka,
-  monitoring, nextcloud, firefly, keepard, and `misc.yml` with kavita, seerr, nocodb, portainer,
+  monitoring, nextcloud, firefly, keepard, nextexplorer, and `misc.yml` with kavita, seerr, nocodb, portainer,
   open-webui, fladder, matter-server), not included. Run one with `docker compose -f stacks/unused/kafka.yml up -d`;
   its project is then named `unused`, so pass `-p raspbery` to reuse the old
   `raspbery_*` volumes (it will warn about orphans — never add
@@ -51,7 +51,7 @@ everything from this folder as before: `docker compose up -d`,
 ## Healthchecks
 
 Only images that ship their own `HEALTHCHECK` have one (jellyfin,
-karakeep, filebrowser, nextexplorer, shelfmark, mtproto-proxy), plus
+karakeep, filebrowser, shelfmark, mtproto-proxy), plus
 `keepard-db` because `keepard` waits on it with `condition: service_healthy`.
 Adding one to every service was tried and reverted (Nov 2026):
 
