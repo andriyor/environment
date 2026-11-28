@@ -44,7 +44,7 @@ everything from this folder as before: `docker compose up -d`,
 - Act on one stack by its service list:
   `docker compose pull $(docker compose -f stacks/arr.yml config --services)`.
 - `stacks/unused/` holds standalone stacks not in use (elastic, kafka,
-  monitoring, nextcloud, firefly, keepard, nextexplorer, and `misc.yml` with kavita, seerr, nocodb, portainer,
+  monitoring, nextcloud, firefly, keepard, nextexplorer, ezbookkeeping, and `misc.yml` with kavita, seerr, nocodb, portainer,
   open-webui, fladder, matter-server), not included. Run one with `docker compose -f stacks/unused/kafka.yml up -d`;
   its project is then named `unused`, so pass `-p raspbery` to reuse the old
   `raspbery_*` volumes (it will warn about orphans — never add
@@ -128,6 +128,11 @@ Custom CSS.
 - After any HA crash, check `homeassistant/core` (a core dump, ~2 GB). Delete it,
   or every backup carries it. `homeassistant/home-assistant.log.fault` has the
   Python stack.
+- Bluetti (cloud WebSocket integration) drops offline every so often and comes back
+  reporting battery `0` for up to a minute. The low/charged automations skip changes
+  from a non-number (and the charged one from `0`), so blips don't send Telegram alerts.
+- `HA_TOKEN` in `.env` is a long-lived token for the REST API, e.g. reload automations:
+  `curl -X POST -H "Authorization: Bearer $HA_TOKEN" localhost:8123/api/services/automation/reload`.
 - `waveshare_ups_hat` attaches a device without a config entry, which stops
   working in 2027.8.0; needs a fix in the integration.
 
