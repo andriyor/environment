@@ -167,6 +167,21 @@ replaced the original `filebrowser/filebrowser`.
   browsable and writable, but no search and no recursive folder sizes.
 
 
+# Beszel
+
+Hub on http://192.168.1.65:9099, built on the Pi from the `rp` branch of
+[andriyor/beszel](https://github.com/andriyor/beszel/tree/rp): upstream `main` plus
+port links in the containers table (henrygd/beszel#2950) and per-container usage charts
+(henrygd/beszel#2695). `internal/dockerfile_hub_full` also builds the web UI, which upstream's
+Dockerfile expects prebuilt. Agent is the official image.
+
+- Update after pushing to `rp`: `docker compose build --pull beszel && docker compose up -d beszel` (~2 min).
+- `pull_policy: never` keeps `docker compose pull` from looking for `beszel:rp` on Docker Hub;
+  WUD can't check it either (`wud.watch=false`).
+- For links to the right host, the system's Host in Beszel is `192.168.1.65`; the agent
+  connects over WebSocket, so the Host isn't used for the connection.
+
+
 # Karakeep
 
 [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) on http://192.168.1.65:3002, in

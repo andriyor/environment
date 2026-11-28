@@ -36,9 +36,15 @@ services:
 
   # Server monitoring hub (CPU, RAM, disk, containers)
   beszel:
-    image: henrygd/beszel:latest
+    # Built on the Pi from the `rp` branch of andriyor/beszel (upstream + own patches):
+    #   docker compose build --pull beszel && docker compose up -d beszel
+    image: beszel:rp
+    pull_policy: never # built here; docker compose pull skips it
+    build:
+      context: https://github.com/andriyor/beszel.git#rp
+      dockerfile: internal/dockerfile_hub_full
     labels:
-      - "wud.link.changelog=https://github.com/henrygd/beszel/releases"
+      - "wud.watch=false"
     container_name: beszel
     restart: unless-stopped
     environment:
