@@ -42,6 +42,8 @@ services:
     image: grafana/grafana:13.0.1-security-01
     labels:
       - "wud.link.changelog=https://github.com/grafana/grafana/releases"
+      # only plain versions, not the -ubuntu variants
+      - 'wud.tag.include=^\d+\.\d+\.\d+(-security-\d+)?$$'
     container_name: grafana
     ports:
       - "3000:3000"

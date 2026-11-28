@@ -211,6 +211,9 @@ WUD on http://192.168.1.65:3010, in `stacks/monitoring.yml`, built on the Pi fro
   container, so afterwards commit the change. By hand: bump the tag, then
   `docker compose pull <svc> && docker compose up -d <svc>`, and commit.
   Stash, flaresolverr, mtproto-proxy and shelfmark stay on floating tags.
+- WUD picks the "newest" tag by name, so give a service `wud.tag.include` when its image
+  has variants or several tag schemes (grafana `-ubuntu`, hotio `v3-<commit>`). Write the
+  regex in single quotes and end it with `$$`, so neither YAML nor compose rewrites it.
 - WUD mounts `docker-compose.yml` read-only and `stacks/` read-write at the host paths,
   so `com.docker.compose.project.config_files` resolves without path mapping. It runs
   as root: after an update check `stacks/*.yml` is still `aoriekhov` 644 (getwud/wud#1577).
