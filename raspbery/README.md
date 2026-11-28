@@ -198,21 +198,26 @@ Dockerfile expects prebuilt. Agent is the official image.
 
 # What's Up Docker
 
-[getwud/wud](https://github.com/getwud/wud) on http://192.168.1.65:3010, in
-`stacks/monitoring.yml`. Login from `WUD_ADMIN_USER` / `WUD_ADMIN_PASSWORD` in `.env`.
+WUD on http://192.168.1.65:3010, in `stacks/monitoring.yml`, built on the Pi from
+[andriyor/wud `feat/compose-include`](https://github.com/andriyor/wud/tree/feat/compose-include)
+(getwud/wud#1604, issue #1603): its `dockercompose` trigger follows `include:` from
+`docker-compose.yml` into `stacks/*.yml`, which upstream doesn't. Login from
+`WUD_ADMIN_USER` / `WUD_ADMIN_PASSWORD` in `.env`.
 
 - Each service has `wud.link.changelog` (release notes), or `wud.watch=false` if
   built here. Labels apply only on recreate.
-- Update button: `docker` trigger with `AUTO=false`, `PRELOAD=true`. It recreates the
-  container on the new image but doesn't touch `stacks/*.yml`, so for pinned services
-  don't use it (that's how meilisearch and influxdb drifted from compose).
-- Most images are pinned to an exact version. To update one: bump the tag in
-  `stacks/*.yml`, then `docker compose pull <svc> && docker compose up -d <svc>`, and commit.
+- Most images are pinned to an exact version. The Update button (`dockercompose` trigger,
+  `AUTO=false`, `PRELOAD=true`) rewrites the tag in `stacks/*.yml` and recreates the
+  container, so afterwards commit the change. By hand: bump the tag, then
+  `docker compose pull <svc> && docker compose up -d <svc>`, and commit.
   Stash, flaresolverr, mtproto-proxy and shelfmark stay on floating tags.
-- WUD's `dockercompose` trigger could rewrite the tag itself, but it reads the file from
-  `com.docker.compose.project.config_files` (the root `docker-compose.yml`, which only
-  `include:`s) and doesn't follow `include:`, so each service would need a
-  `wud.compose.file=/stacks/<file>.yml` label and `stacks/` mounted read-write. Not set up.
+- WUD mounts `docker-compose.yml` read-only and `stacks/` read-write at the host paths,
+  so `com.docker.compose.project.config_files` resolves without path mapping. It runs
+  as root: after an update check `stacks/*.yml` is still `aoriekhov` 644 (getwud/wud#1577).
+- Rebuild WUD itself (it has `wud.watch=false`):
+  `docker compose build --pull wud && docker compose up -d wud`.
+- Before this, the `docker` trigger recreated containers without touching compose;
+  that's how meilisearch and influxdb drifted from it.
 
 
 # Securo

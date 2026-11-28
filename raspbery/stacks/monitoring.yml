@@ -17,22 +17,31 @@ services:
 
   # Shows which containers have image updates, with release-notes links (wud.link.template labels)
   wud:
-    image: ghcr.io/getwud/wud:9.9.0
+    # Built on the Pi from andriyor/wud feat/compose-include (getwud/wud#1604): the
+    # dockercompose trigger follows include: from docker-compose.yml into stacks/*.yml
+    image: wud:rp
+    pull_policy: never # built here; docker compose pull skips it
+    build:
+      context: https://github.com/andriyor/wud.git#feat/compose-include
     labels:
-      - "wud.link.changelog=https://github.com/getwud/wud/releases"
+      - "wud.watch=false"
     container_name: wud
     restart: unless-stopped
     ports:
       - "3010:3000"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock # rw: the docker trigger recreates containers
+      - /var/run/docker.sock:/var/run/docker.sock # rw: the trigger recreates containers
       - ./wud:/store
+      # Same paths as on the host, so com.docker.compose.project.config_files resolves as is.
+      # The trigger rewrites image tags in stacks/*.yml (commit them afterwards).
+      - ./docker-compose.yml:/home/aoriekhov/apps/environment/raspbery/docker-compose.yml:ro
+      - ./stacks:/home/aoriekhov/apps/environment/raspbery/stacks
     environment:
       WUD_AUTH_ADMIN_USER: ${WUD_ADMIN_USER}
       WUD_AUTH_ADMIN_PASSWORD: ${WUD_ADMIN_PASSWORD}
       # Manual Update button only (AUTO=false); PRELOAD pulls new images in the background
-      WUD_TRIGGER_DOCKER_LOCAL_AUTO: "false"
-      WUD_TRIGGER_DOCKER_LOCAL_PRELOAD: "true"
+      WUD_TRIGGER_DOCKERCOMPOSE_LOCAL_AUTO: "false"
+      WUD_TRIGGER_DOCKERCOMPOSE_LOCAL_PRELOAD: "true"
 
   # Server monitoring hub (CPU, RAM, disk, containers)
   beszel:
