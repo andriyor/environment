@@ -167,6 +167,20 @@ replaced the original `filebrowser/filebrowser`.
   browsable and writable, but no search and no recursive folder sizes.
 
 
+# Karakeep
+
+[karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) on http://192.168.1.65:3002, in
+`stacks/tools.yml`, with `karakeep-meilisearch` for search.
+
+- Workers `video`, `webhook`, `feed`, `embeddings` are disabled (`WORKERS_DISABLED_WORKERS`).
+  Each worker costs only a few MB; most of the ~130 MB per process is fixed overhead.
+- `NODE_OPTIONS=--max-old-space-size=256` is below upstream's suggested 512: raise it if a
+  large import logs `JavaScript heap out of memory`.
+- Meilisearch has `MEILI_UPGRADE_DB=true`, so a version bump migrates the index instead of
+  crash-looping. If search misses bookmarks, reindex with `KARAKEEP_TOKEN` from `.env`:
+  `curl -X POST -H "Authorization: Bearer $KARAKEEP_TOKEN" -H "Content-Type: application/json" -d '{}' localhost:3002/api/v1/admin/jobs/trigger/reindex`.
+
+
 # What's Up Docker
 
 [getwud/wud](https://github.com/getwud/wud) on http://192.168.1.65:3010, in

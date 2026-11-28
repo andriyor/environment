@@ -22,18 +22,20 @@ services:
       - NODE_OPTIONS=--max-old-space-size=256
       # inference must stay on even without an AI key: it marks new bookmarks
       # as tagged; with it off they stay "pending" and the UI shows a skeleton
-      - WORKERS_DISABLED_WORKERS=video
+      - WORKERS_DISABLED_WORKERS=video,webhook,feed,embeddings
       - CRAWLER_ENABLE_ADBLOCKER=false
     restart: unless-stopped
 
   # Karakeep search index, can be rebuilt from the app
   karakeep-meilisearch:
-    image: getmeili/meilisearch:v1.55.0
+    image: getmeili/meilisearch:v1.58.0
     labels:
       - "wud.link.changelog=https://github.com/meilisearch/meilisearch/releases/tag/$${original}"
     container_name: karakeep-meilisearch
     environment:
       - MEILI_NO_ANALYTICS=true
+      # migrate the index on a version bump instead of refusing to start
+      - MEILI_UPGRADE_DB=true
       - MEILI_MASTER_KEY=${KARAKEEP_MEILI_MASTER_KEY}
     volumes:
       - ./karakeep/meilisearch:/meili_data
