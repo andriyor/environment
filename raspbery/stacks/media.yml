@@ -2,7 +2,7 @@
 services:
   # Media server for movies / shows / music on /mnt/storage
   jellyfin:
-    image: jellyfin/jellyfin:latest
+    image: jellyfin/jellyfin:12.4
     labels:
       - "wud.link.changelog=https://github.com/jellyfin/jellyfin/releases"
     container_name: jellyfin

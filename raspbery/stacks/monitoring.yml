@@ -3,7 +3,7 @@ services:
   # Uptime / health-check status page for the services here (checks in config.yaml)
   gatus:
     container_name: gatus
-    image: ghcr.io/twin/gatus:stable
+    image: ghcr.io/twin/gatus:v5.38.0
     labels:
       - "wud.link.changelog=https://github.com/TwiN/gatus/releases"
     ports:
@@ -17,7 +17,7 @@ services:
 
   # Shows which containers have image updates, with release-notes links (wud.link.template labels)
   wud:
-    image: ghcr.io/getwud/wud:latest
+    image: ghcr.io/getwud/wud:9.9.0
     labels:
       - "wud.link.changelog=https://github.com/getwud/wud/releases"
     container_name: wud
@@ -56,7 +56,7 @@ services:
 
   # Beszel agent reporting this Pi's metrics to the hub
   beszel-agent:
-    image: henrygd/beszel-agent
+    image: henrygd/beszel-agent:0.21.2
     labels:
       - "wud.link.changelog=https://github.com/henrygd/beszel/releases"
     container_name: beszel-agent

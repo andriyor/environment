@@ -203,8 +203,16 @@ Dockerfile expects prebuilt. Agent is the official image.
 
 - Each service has `wud.link.changelog` (release notes), or `wud.watch=false` if
   built here. Labels apply only on recreate.
-- Update button: `docker` trigger with `AUTO=false`, `PRELOAD=true`. For pinned
-  tags, also bump them in `stacks/*.yml`.
+- Update button: `docker` trigger with `AUTO=false`, `PRELOAD=true`. It recreates the
+  container on the new image but doesn't touch `stacks/*.yml`, so for pinned services
+  don't use it (that's how meilisearch and influxdb drifted from compose).
+- Most images are pinned to an exact version. To update one: bump the tag in
+  `stacks/*.yml`, then `docker compose pull <svc> && docker compose up -d <svc>`, and commit.
+  Stash, flaresolverr, mtproto-proxy and shelfmark stay on floating tags.
+- WUD's `dockercompose` trigger could rewrite the tag itself, but it reads the file from
+  `com.docker.compose.project.config_files` (the root `docker-compose.yml`, which only
+  `include:`s) and doesn't follow `include:`, so each service would need a
+  `wud.compose.file=/stacks/<file>.yml` label and `stacks/` mounted read-write. Not set up.
 
 
 # Securo

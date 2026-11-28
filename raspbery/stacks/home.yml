@@ -20,7 +20,7 @@ services:
 
   # Time-series DB for Home Assistant long-term history
   influxdb:
-    image: influxdb:2.7
+    image: influxdb:2.10.1
     labels:
       - "wud.link.changelog=https://github.com/influxdata/influxdb/releases"
     container_name: influxdb
@@ -39,7 +39,7 @@ services:
 
   # Dashboards over InfluxDB / Home Assistant data
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.0.1-security-01
     labels:
       - "wud.link.changelog=https://github.com/grafana/grafana/releases"
     container_name: grafana

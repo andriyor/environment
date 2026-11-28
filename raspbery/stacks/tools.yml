@@ -3,7 +3,7 @@ services:
   # Bookmark manager, no chrome (plain HTTP crawling, no screenshots).
   # Built-in backups skip assets; back up ./karakeep/data for a full copy
   karakeep:
-    image: ghcr.io/karakeep-app/karakeep:release
+    image: ghcr.io/karakeep-app/karakeep:0.35.0
     labels:
       - "wud.link.changelog=https://github.com/karakeep-app/karakeep/releases"
     container_name: karakeep
