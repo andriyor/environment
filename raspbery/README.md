@@ -44,7 +44,7 @@ everything from this folder as before: `docker compose up -d`,
 - Act on one stack by its service list:
   `docker compose pull $(docker compose -f stacks/arr.yml config --services)`.
 - `stacks/unused/` holds standalone stacks not in use (elastic, kafka,
-  monitoring, nextcloud, firefly, keepard, nextexplorer, ezbookkeeping, and `misc.yml` with kavita, seerr, nocodb, portainer,
+  monitoring, nextcloud, firefly, keepard, nextexplorer, ezbookkeeping, grafana, and `misc.yml` with kavita, seerr, nocodb, portainer,
   open-webui, fladder, matter-server), not included. Run one with `docker compose -f stacks/unused/kafka.yml up -d`;
   its project is then named `unused`, so pass `-p raspbery` to reuse the old
   `raspbery_*` volumes (it will warn about orphans — never add
