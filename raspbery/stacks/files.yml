@@ -3,6 +3,8 @@ services:
   # gtsteffaniak/filebrowser (FileBrowser Quantum), not the original filebrowser/filebrowser
   filebrowser:
     image: gtstef/filebrowser:1.5.8-stable # pinned: :stable is v2, which needs a DB + config migration
+    labels:
+      - "wud.link.changelog=https://github.com/gtsteffaniak/filebrowser/releases/tag/v$${original}"
     container_name: filebrowser
     # image defaults to uid 1000; root is needed for full read/write on the /host source
     user: "0:0"
@@ -24,6 +26,8 @@ services:
     # andriyor/glisk fork with "open in file manager"; built locally from ~/apps/glisk
     # (docker build -t glisk:open-url ~/apps/glisk). Back to ghcr.io/d0ugal/glisk once merged upstream.
     image: glisk:open-url
+    labels:
+      - "wud.watch=false"
     pull_policy: never
     container_name: glisk
     user: root # read every file under the roots

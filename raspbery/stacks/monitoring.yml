@@ -4,6 +4,8 @@ services:
   gatus:
     container_name: gatus
     image: ghcr.io/twin/gatus:stable
+    labels:
+      - "wud.link.changelog=https://github.com/TwiN/gatus/releases"
     ports:
       - "8090:8080"
     volumes:
@@ -13,9 +15,30 @@ services:
       - GATUS_CONFIG_PATH=/config/config.yaml
     restart: unless-stopped
 
+  # Shows which containers have image updates, with release-notes links (wud.link.template labels)
+  wud:
+    image: ghcr.io/getwud/wud:latest
+    labels:
+      - "wud.link.changelog=https://github.com/getwud/wud/releases"
+    container_name: wud
+    restart: unless-stopped
+    ports:
+      - "3010:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # rw: the docker trigger recreates containers
+      - ./wud:/store
+    environment:
+      WUD_AUTH_ADMIN_USER: ${WUD_ADMIN_USER}
+      WUD_AUTH_ADMIN_PASSWORD: ${WUD_ADMIN_PASSWORD}
+      # Manual Update button only (AUTO=false); PRELOAD pulls new images in the background
+      WUD_TRIGGER_DOCKER_LOCAL_AUTO: "false"
+      WUD_TRIGGER_DOCKER_LOCAL_PRELOAD: "true"
+
   # Server monitoring hub (CPU, RAM, disk, containers)
   beszel:
     image: henrygd/beszel:latest
+    labels:
+      - "wud.link.changelog=https://github.com/henrygd/beszel/releases"
     container_name: beszel
     restart: unless-stopped
     environment:
@@ -28,6 +51,8 @@ services:
   # Beszel agent reporting this Pi's metrics to the hub
   beszel-agent:
     image: henrygd/beszel-agent
+    labels:
+      - "wud.link.changelog=https://github.com/henrygd/beszel/releases"
     container_name: beszel-agent
     restart: unless-stopped
     network_mode: host

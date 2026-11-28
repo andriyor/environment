@@ -3,6 +3,8 @@ services:
   # Personal blog, built from andriyor/blog
   blog:
     container_name: blog
+    labels:
+      - "wud.watch=false"
     build:
       context: https://github.com/andriyor/blog.git#main
     ports:
@@ -12,6 +14,8 @@ services:
   # Custom wrapper around the Airtable API, built from andriyor/airtable-wrapper
   airtable:
     container_name: airtable-wrapper
+    labels:
+      - "wud.watch=false"
     build:
       context: https://github.com/andriyor/airtable-wrapper.git#main
     ports:
@@ -26,6 +30,8 @@ services:
   # Toggl timer on the iPhone Lock Screen (Live Activity via APNs); the app reports to :8790
   toggl-lock:
     container_name: toggl-lock
+    labels:
+      - "wud.watch=false"
     build:
       context: https://github.com/andriyor/toggl-lock.git#master:server
     env_file: ./toggl-lock/.env # APNs + Toggl settings, see server/.env.example
@@ -44,6 +50,8 @@ services:
   # returns the tags picked in the UI, saved to ./toggl-wrapper/data.
   toggl-wrapper:
     container_name: toggl-wrapper
+    labels:
+      - "wud.watch=false"
     build:
       context: https://github.com/andriyor/toggl-wrapper.git#master
     ports:
@@ -60,6 +68,8 @@ services:
   # SQLite lives in ./runway-budget/data.
   runway:
     container_name: runway
+    labels:
+      - "wud.watch=false"
     build:
       context: https://github.com/andriyor/runway-budget.git#main
     env_file: ./runway-budget/.env
@@ -78,6 +88,8 @@ services:
   archivegram:
     container_name: archivegram
     build: ./archivegram/src
+    labels:
+      - "wud.watch=false"
     env_file: ./archivegram/.env
     environment:
       - TZ=Europe/Kyiv # stories are grouped by local day

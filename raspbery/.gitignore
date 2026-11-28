@@ -30,6 +30,7 @@ influxdb-data/
 # Monitoring / network
 beszel_data/
 beszel_agent_data/
+wud/
 adguard/conf/
 adguard/work/
 mtg.toml

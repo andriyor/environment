@@ -3,6 +3,8 @@ services:
   # Personal finance / expense tracker
   ezbookkeeping:
     image: mayswind/ezbookkeeping:latest
+    labels:
+      - "wud.link.changelog=https://github.com/mayswind/ezbookkeeping/releases"
     container_name: ezbookkeeping
     ports:
       - 8082:8080
@@ -24,6 +26,8 @@ services:
   # Built-in backups skip assets; back up ./karakeep/data for a full copy
   karakeep:
     image: ghcr.io/karakeep-app/karakeep:release
+    labels:
+      - "wud.link.changelog=https://github.com/karakeep-app/karakeep/releases"
     container_name: karakeep
     ports:
       - 3002:3000 # 3000 is grafana
@@ -47,6 +51,8 @@ services:
   # Karakeep search index, can be rebuilt from the app
   karakeep-meilisearch:
     image: getmeili/meilisearch:v1.55.0
+    labels:
+      - "wud.link.changelog=https://github.com/meilisearch/meilisearch/releases/tag/$${original}"
     container_name: karakeep-meilisearch
     environment:
       - MEILI_NO_ANALYTICS=true

@@ -4,6 +4,8 @@ services:
   homeassistant:
     container_name: homeassistant
     image: ghcr.io/home-assistant/home-assistant:2026.12.0b2 # beta for the profiler fix (guppy3 3.2.0); back to :stable once 2026.12.0 ships
+    labels:
+      - "wud.link.changelog=https://github.com/home-assistant/core/releases/tag/$${original}"
     ports:
       - "8123:8123"
     volumes:
@@ -19,6 +21,8 @@ services:
   # Time-series DB for Home Assistant long-term history
   influxdb:
     image: influxdb:2.7
+    labels:
+      - "wud.link.changelog=https://github.com/influxdata/influxdb/releases"
     container_name: influxdb
     ports:
       - "8086:8086"
@@ -36,6 +40,8 @@ services:
   # Dashboards over InfluxDB / Home Assistant data
   grafana:
     image: grafana/grafana:latest
+    labels:
+      - "wud.link.changelog=https://github.com/grafana/grafana/releases"
     container_name: grafana
     ports:
       - "3000:3000"

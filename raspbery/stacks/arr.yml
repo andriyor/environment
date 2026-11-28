@@ -3,6 +3,8 @@ services:
   # Torrent client; download client for radarr / lidarr
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
+    labels:
+      - "wud.link.changelog=https://github.com/qbittorrent/qBittorrent/releases"
     container_name: qbittorrent
     environment:
       - PUID=1000 # Run 'id' in terminal to check your UID
@@ -23,6 +25,8 @@ services:
   # Indexer manager: syncs trackers to radarr / lidarr, uses flaresolverr
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
+    labels:
+      - "wud.link.changelog=https://github.com/Prowlarr/Prowlarr/releases"
     container_name: prowlarr
     environment:
       - PUID=1000
@@ -38,6 +42,8 @@ services:
   # Proxy that solves Cloudflare challenges for prowlarr indexers
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
+    labels:
+      - "wud.link.changelog=https://github.com/FlareSolverr/FlareSolverr/releases"
     container_name: flaresolverr
     environment:
       - LOG_LEVEL=${LOG_LEVEL:-info}
@@ -54,6 +60,8 @@ services:
   # Movie manager: searches indexers via prowlarr, downloads via qbittorrent
   radarr:
     image: lscr.io/linuxserver/radarr:latest
+    labels:
+      - "wud.link.changelog=https://github.com/Radarr/Radarr/releases"
     container_name: radarr
     environment:
       - PUID=1000
@@ -70,6 +78,8 @@ services:
   # Music manager: searches indexers via prowlarr, downloads via qbittorrent
   lidarr:
     image: linuxserver/lidarr:latest
+    labels:
+      - "wud.link.changelog=https://github.com/Lidarr/Lidarr/releases"
     container_name: lidarr
     environment:
       - PUID=1000
@@ -90,6 +100,8 @@ services:
   # into /ndata/porn, so imports hardlink within the library dir.
   whisparr:
     image: ghcr.io/hotio/whisparr:v3
+    labels:
+      - "wud.link.changelog=https://github.com/Whisparr/Whisparr/releases"
     container_name: whisparr
     environment:
       - PUID=1000
@@ -108,6 +120,8 @@ services:
   # Subtitle downloader for radarr's movies
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
+    labels:
+      - "wud.link.changelog=https://github.com/morpheus65535/bazarr/releases"
     container_name: bazarr
     environment:
       - PUID=1000

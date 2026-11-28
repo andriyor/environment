@@ -3,6 +3,8 @@ services:
   # Media server for movies / shows / music on /mnt/storage
   jellyfin:
     image: jellyfin/jellyfin:latest
+    labels:
+      - "wud.link.changelog=https://github.com/jellyfin/jellyfin/releases"
     container_name: jellyfin
     environment:
       - PUID=1000
@@ -18,6 +20,8 @@ services:
   # Organizer and player for the video collection on the NAS
   stash:
     image: stashapp/stash:latest
+    labels:
+      - "wud.link.changelog=https://github.com/stashapp/stash/releases"
     container_name: stash
     restart: unless-stopped
     ## the container's port must be the same with the STASH_PORT in the environment section
@@ -60,6 +64,8 @@ services:
   # Book search and downloader into /mnt/storage/books
   shelfmark:
     image: ghcr.io/calibrain/shelfmark:latest
+    labels:
+      - "wud.link.changelog=https://github.com/calibrain/shelfmark/releases"
     container_name: shelfmark
     environment:
       PUID: 1000

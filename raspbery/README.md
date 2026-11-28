@@ -16,6 +16,8 @@
 
 [pi-hole/pi-hole: A black hole for Internet advertisements](https://github.com/pi-hole/pi-hole)
 
+[getwud/wud: container image updates with release notes links, on 3010](https://github.com/getwud/wud)
+
 
 # Tools
 
@@ -158,6 +160,17 @@ replaced the original `filebrowser/filebrowser`.
   `500 user has no access to source`.
 - `viewable: true` on the `pi` source disables indexing of `/`: still fully
   browsable and writable, but no search and no recursive folder sizes.
+
+
+# What's Up Docker
+
+[getwud/wud](https://github.com/getwud/wud) on http://192.168.1.65:3010, in
+`stacks/monitoring.yml`. Login from `WUD_ADMIN_USER` / `WUD_ADMIN_PASSWORD` in `.env`.
+
+- Each service has `wud.link.changelog` (release notes), or `wud.watch=false` if
+  built here. Labels apply only on recreate.
+- Update button: `docker` trigger with `AUTO=false`, `PRELOAD=true`. For pinned
+  tags, also bump them in `stacks/*.yml`.
 
 
 # Securo
