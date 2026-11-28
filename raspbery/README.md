@@ -99,11 +99,60 @@ jq -n --rawfile css stash/custom.css \
 Hard-refresh the browser afterwards. To turn it off: Settings › Interface ›
 Custom CSS.
 
+# Home Assistant
+
+- Image is pinned to `2026.12.0b2` (beta) for guppy3 3.2.0, see the profiler
+  note below. Switch `stacks/home.yml` back to `:stable` once 2026.12.0 ships
+  (expected 2026-12-02).
+- `configuration.yaml` lists the parts of `default_config` by hand to skip the
+  unused ones; the comment at its top says which and why.
+- Disabled to save memory (Settings → Devices & services → the integration →
+  Enable to undo, pairings are kept):
+  - Matter: no paired devices; `matter-server` is in `stacks/unused/misc.yml`.
+  - Apple TV "Bedroom": kept dropping off the network, `Errno 113` reconnect spam.
+  - ESPHome: one device (XIAO Smart IR Mate), unreachable and unused. It was the
+    only thing needing `assist_pipeline` + `conversation`, so those are gone too.
+- Memory is ~600–720 MB. About 390 MB of it is code loaded at startup
+  (HA core ~185 MB, integrations ~200 MB); the rest is runtime state.
+  - `influxdb` imports the v1 client, which loads pandas (~38 MB) even though we
+    use API v2. Fixed upstream in home-assistant/core#195150 (open).
+  - Marketplace keeps its whole catalog in memory (~7.5k repos, ~26 MB). Left on
+    because it updates `bluetti` and `waveshare_ups_hat`.
+- Don't run `profiler.memory`. On 2026.11 it segfaults HA (guppy3 3.1.7,
+  home-assistant/core#180290). On 2026.12 it fails instead, on a cffi bug
+  (`_cffi_backend.thread_canary has a NULL metatype`) until a cffi release with
+  python-cffi/cffi#274 lands. `profiler.start_log_objects` and
+  `profiler.lru_stats` are safe.
+- After any HA crash, check `homeassistant/core` (a core dump, ~2 GB). Delete it,
+  or every backup carries it. `homeassistant/home-assistant.log.fault` has the
+  Python stack.
+- `waveshare_ups_hat` attaches a device without a config entry, which stops
+  working in 2027.8.0; needs a fix in the integration.
+
+
+# Memory
+
+- The four .NET arr apps (radarr, lidarr, prowlarr, whisparr) run with
+  `DOTNET_GCConserveMemory=9`: ~850 → ~700 MB together. bazarr is Python on
+  Alpine (musl), so there's no equivalent knob (`MALLOC_ARENA_MAX` is glibc-only).
+- The Pi boots headless (`multi-user.target`). Desktop back:
+  `sudo systemctl set-default graphical.target && sudo systemctl start lightdm`.
+- cups, cups-browsed and ModemManager are disabled.
+- Beszel keeps per-container memory history in `beszel_data/data.db`, table
+  `container_stats` (JSON per interval: `n` = name, `m` = MB). Useful for
+  before/after comparisons:
+  `sudo sqlite3 beszel_data/data.db "select created, stats from container_stats where type='120m'"`.
+
+
 # FileBrowser Quantum
 
 [gtsteffaniak/filebrowser](https://github.com/gtsteffaniak/filebrowser) on 9090,
 replaced the original `filebrowser/filebrowser`.
 
+- Pinned to `1.5.8-stable` (Docker tags have no `v`): `:stable` is v2, which needs
+  a database + config migration
+  ([guide](https://filebrowserquantum.com/en/docs/getting-started/v2/migration/)).
+  Glisk links to it at `/files/storage/{path}` and `/files/nas/{path}`.
 - `filebrowser/config.yaml` is mandatory — exits FATAL without it.
 - With more than one source, each needs `defaultEnabled: true`, else
   `500 user has no access to source`.
@@ -147,136 +196,6 @@ Password login is unaffected.
 Update with `git -C ~/apps/securo pull && docker compose -f
 docker-compose.prod.yml up -d --pull always`. Migrations run automatically on
 backend start, so snapshot the `securo_pgdata` volume first.
-
-
-# Keepard
-
-[sars/keepard](https://github.com/sars/keepard): self-hosted spending tracker
-that imports monobank through its personal API. In `stacks/unused/keepard.yml` (not in use):
-`keepard-db` (postgres), `keepard` (dashboard, built from the `lan-hosts`
-branch of my fork [andriyor/keepard](https://github.com/andriyor/keepard/tree/lan-hosts),
-compiled on the Pi) and `keepard-sync`, a loop that replaces upstream's systemd
-timers. Upstream's `compose.yaml` and `/opt` + `/etc/private-finances` layout
-are not used: `./keepard/config` is mounted as `/etc/private-finances`.
-
-One-time setup, from this folder on the Pi:
-
-```bash
-install -d -m 755 keepard/config keepard/state
-install -d -m 700 keepard/config/credentials keepard/state/consent keepard/state/sync
-sudo install -d -m 755 -o root -g root keepard/config/schedules
-```
-
-`keepard/config/db.env` (mode 600), with `openssl rand -hex 32`:
-
-```ini
-POSTGRES_PASSWORD=<generated>
-```
-
-`keepard/config/app.env` (mode 600), the same password in `DATABASE_URL`, host
-`keepard-db`. Keepard requires exactly two members; member 2 is a dummy that
-never signs in and has no bank token. Passwords at least 20 characters
-(`openssl rand -hex 24`), applied at every start; there is no reset by email.
-
-```ini
-DATABASE_URL=postgresql://private-finances:<generated>@keepard-db:5432/private_finances
-MEMBER_1_NAME=Andrii
-MEMBER_1_EMAIL=<my email>
-MEMBER_1_PASSWORD=<generated>
-MEMBER_2_NAME=Nobody
-MEMBER_2_EMAIL=<any other address>
-MEMBER_2_PASSWORD=<generated>
-LAN_HOSTS=192.168.1.65:3300
-```
-
-A password with `$` must be in single quotes (`MEMBER_1_PASSWORD='...'`), or
-Compose reads `$...` as a variable and cuts it.
-
-monobank token from [api.monobank.ua](https://api.monobank.ua/). The file name
-is fixed (`rodion` is keepard's internal key for member 1), owned by the
-container user (`KEEPARD_UID`, default 1000 = `id -u`), mode 600:
-
-```bash
-read -rsp "Token: " v; echo; umask 077
-printf "%s\n" "$v" > keepard/config/credentials/monobank-rodion-token; unset v
-```
-
-Turn imports on. The scheduler only trusts markers owned by root and not
-group/other-writable, so these are written with sudo:
-
-```bash
-echo local-restore-verified | sudo tee keepard/config/local-restore-verified >/dev/null
-echo monobank-rodion | sudo tee keepard/config/schedules/monobank-rodion.enabled >/dev/null
-sudo chmod 644 keepard/config/local-restore-verified keepard/config/schedules/monobank-rodion.enabled
-```
-
-Start: `docker compose -p raspbery -f stacks/unused/keepard.yml up -d --build keepard keepard-db keepard-sync`. The
-first build compiles TypeScript on the Pi and takes a while.
-
-Open http://192.168.1.65:3300. Upstream accepts only Host `localhost:3300` or
-an HTTPS `PUBLIC_ORIGIN` and always sends a `Secure` session cookie; the fork's
-`LAN_HOSTS` adds that address and drops `Secure` for it. Plain HTTP: password
-and session cross the Wi-Fi unencrypted, and the iPhone home-screen install
-still needs HTTPS. Without `LAN_HOSTS`: `ssh -L 3300:localhost:3300 rp`, then
-http://localhost:3300.
-
-A run killed mid-import (e.g. recreating `keepard-sync`) leaves a
-`keepard/state/sync/monobank-rodion.blocked` latch, and later runs log
-`"result":"blocked"`. Leave it: after 10 minutes the scheduler sees the attempt
-still `running` with no live lease and retries by itself, or press "Retry import"
-on Bank connections. Don't mark the attempt failed in the database or delete the
-latch by hand — that hides the evidence the auto-recovery looks for
-([docs/scheduling.md](https://github.com/sars/keepard/blob/main/docs/scheduling.md)).
-
-Previous years, once (monobank allows one request a minute, so pause the loop):
-
-```bash
-docker compose -p raspbery -f stacks/unused/keepard.yml stop keepard-sync
-docker compose -p raspbery -f stacks/unused/keepard.yml run --rm keepard-sync node dist/src/backfill-cli.js monobank rodion 2020-01-01 2026-11-04
-docker compose -p raspbery -f stacks/unused/keepard.yml start keepard-sync
-```
-
-Logs: `docker compose -p raspbery -f stacks/unused/keepard.yml logs -f keepard-sync`; `"result":"disabled"` means a
-marker above is missing or not root-owned.
-
-
-# Firefly III
-
-[firefly-iii](https://github.com/firefly-iii/firefly-iii) on http://192.168.1.65:8085,
-in `stacks/unused/firefly.yml` (not in use). The image is the release `fireflyiii/core:version-6.7.9`
-with 3 files of my dashboard currency switcher
-([andriyor/firefly-iii `currency-switch`](https://github.com/andriyor/firefly-iii/tree/currency-switch),
-issue firefly-iii#13160) downloaded over it, so nothing is compiled on the Pi.
-Before bumping the tag, rebase the branch onto it. SQLite in the
-`firefly-database` volume, no separate database container. `firefly-cron` calls
-the cron endpoint daily at 03:00 (recurring transactions, exchange rates).
-
-One-time setup, from this folder on the Pi. `firefly/` is gitignored and is
-also the build context:
-
-```bash
-install -d -m 700 firefly
-umask 077
-cat > firefly/.env <<EOF
-APP_ENV=production
-APP_KEY=$(openssl rand -hex 16)
-STATIC_CRON_TOKEN=$(openssl rand -hex 16)
-APP_URL=http://192.168.1.65:8085
-SITE_OWNER=<my email>
-TZ=Europe/Kyiv
-DEFAULT_LANGUAGE=en_US
-DB_CONNECTION=sqlite
-ENABLE_EXCHANGE_RATES=true
-ENABLE_EXTERNAL_RATES=true
-EOF
-docker compose -p raspbery -f stacks/unused/firefly.yml up -d --build firefly firefly-cron
-```
-
-`APP_KEY` encrypts data: keep it, a new one makes the database unreadable.
-Open the URL and register; the first account is the admin.
-
-Update the switcher after pushing to the branch:
-`docker compose -p raspbery -f stacks/unused/firefly.yml build --no-cache firefly && docker compose -p raspbery -f stacks/unused/firefly.yml up -d firefly`.
 
 
 # Runway Budget
@@ -426,3 +345,135 @@ Changes can be made from the Pi without a browser:
   `/webman/modules/nsm-Home/NSMHome.js` (fetch with cookie `id=<sid>`).
 
 
+# Unused
+
+Not running; kept so they can be started again. Their stacks live in
+`stacks/unused/` (see Compose layout), and their data and config folders are kept.
+
+## Keepard
+
+[sars/keepard](https://github.com/sars/keepard): self-hosted spending tracker
+that imports monobank through its personal API. In `stacks/unused/keepard.yml` (not in use):
+`keepard-db` (postgres), `keepard` (dashboard, built from the `lan-hosts`
+branch of my fork [andriyor/keepard](https://github.com/andriyor/keepard/tree/lan-hosts),
+compiled on the Pi) and `keepard-sync`, a loop that replaces upstream's systemd
+timers. Upstream's `compose.yaml` and `/opt` + `/etc/private-finances` layout
+are not used: `./keepard/config` is mounted as `/etc/private-finances`.
+
+One-time setup, from this folder on the Pi:
+
+```bash
+install -d -m 755 keepard/config keepard/state
+install -d -m 700 keepard/config/credentials keepard/state/consent keepard/state/sync
+sudo install -d -m 755 -o root -g root keepard/config/schedules
+```
+
+`keepard/config/db.env` (mode 600), with `openssl rand -hex 32`:
+
+```ini
+POSTGRES_PASSWORD=<generated>
+```
+
+`keepard/config/app.env` (mode 600), the same password in `DATABASE_URL`, host
+`keepard-db`. Keepard requires exactly two members; member 2 is a dummy that
+never signs in and has no bank token. Passwords at least 20 characters
+(`openssl rand -hex 24`), applied at every start; there is no reset by email.
+
+```ini
+DATABASE_URL=postgresql://private-finances:<generated>@keepard-db:5432/private_finances
+MEMBER_1_NAME=Andrii
+MEMBER_1_EMAIL=<my email>
+MEMBER_1_PASSWORD=<generated>
+MEMBER_2_NAME=Nobody
+MEMBER_2_EMAIL=<any other address>
+MEMBER_2_PASSWORD=<generated>
+LAN_HOSTS=192.168.1.65:3300
+```
+
+A password with `$` must be in single quotes (`MEMBER_1_PASSWORD='...'`), or
+Compose reads `$...` as a variable and cuts it.
+
+monobank token from [api.monobank.ua](https://api.monobank.ua/). The file name
+is fixed (`rodion` is keepard's internal key for member 1), owned by the
+container user (`KEEPARD_UID`, default 1000 = `id -u`), mode 600:
+
+```bash
+read -rsp "Token: " v; echo; umask 077
+printf "%s\n" "$v" > keepard/config/credentials/monobank-rodion-token; unset v
+```
+
+Turn imports on. The scheduler only trusts markers owned by root and not
+group/other-writable, so these are written with sudo:
+
+```bash
+echo local-restore-verified | sudo tee keepard/config/local-restore-verified >/dev/null
+echo monobank-rodion | sudo tee keepard/config/schedules/monobank-rodion.enabled >/dev/null
+sudo chmod 644 keepard/config/local-restore-verified keepard/config/schedules/monobank-rodion.enabled
+```
+
+Start: `docker compose -p raspbery -f stacks/unused/keepard.yml up -d --build keepard keepard-db keepard-sync`. The
+first build compiles TypeScript on the Pi and takes a while.
+
+Open http://192.168.1.65:3300. Upstream accepts only Host `localhost:3300` or
+an HTTPS `PUBLIC_ORIGIN` and always sends a `Secure` session cookie; the fork's
+`LAN_HOSTS` adds that address and drops `Secure` for it. Plain HTTP: password
+and session cross the Wi-Fi unencrypted, and the iPhone home-screen install
+still needs HTTPS. Without `LAN_HOSTS`: `ssh -L 3300:localhost:3300 rp`, then
+http://localhost:3300.
+
+A run killed mid-import (e.g. recreating `keepard-sync`) leaves a
+`keepard/state/sync/monobank-rodion.blocked` latch, and later runs log
+`"result":"blocked"`. Leave it: after 10 minutes the scheduler sees the attempt
+still `running` with no live lease and retries by itself, or press "Retry import"
+on Bank connections. Don't mark the attempt failed in the database or delete the
+latch by hand — that hides the evidence the auto-recovery looks for
+([docs/scheduling.md](https://github.com/sars/keepard/blob/main/docs/scheduling.md)).
+
+Previous years, once (monobank allows one request a minute, so pause the loop):
+
+```bash
+docker compose -p raspbery -f stacks/unused/keepard.yml stop keepard-sync
+docker compose -p raspbery -f stacks/unused/keepard.yml run --rm keepard-sync node dist/src/backfill-cli.js monobank rodion 2020-01-01 2026-11-04
+docker compose -p raspbery -f stacks/unused/keepard.yml start keepard-sync
+```
+
+Logs: `docker compose -p raspbery -f stacks/unused/keepard.yml logs -f keepard-sync`; `"result":"disabled"` means a
+marker above is missing or not root-owned.
+
+## Firefly III
+
+[firefly-iii](https://github.com/firefly-iii/firefly-iii) on http://192.168.1.65:8085,
+in `stacks/unused/firefly.yml` (not in use). The image is the release `fireflyiii/core:version-6.7.9`
+with 3 files of my dashboard currency switcher
+([andriyor/firefly-iii `currency-switch`](https://github.com/andriyor/firefly-iii/tree/currency-switch),
+issue firefly-iii#13160) downloaded over it, so nothing is compiled on the Pi.
+Before bumping the tag, rebase the branch onto it. SQLite in the
+`firefly-database` volume, no separate database container. `firefly-cron` calls
+the cron endpoint daily at 03:00 (recurring transactions, exchange rates).
+
+One-time setup, from this folder on the Pi. `firefly/` is gitignored and is
+also the build context:
+
+```bash
+install -d -m 700 firefly
+umask 077
+cat > firefly/.env <<EOF
+APP_ENV=production
+APP_KEY=$(openssl rand -hex 16)
+STATIC_CRON_TOKEN=$(openssl rand -hex 16)
+APP_URL=http://192.168.1.65:8085
+SITE_OWNER=<my email>
+TZ=Europe/Kyiv
+DEFAULT_LANGUAGE=en_US
+DB_CONNECTION=sqlite
+ENABLE_EXCHANGE_RATES=true
+ENABLE_EXTERNAL_RATES=true
+EOF
+docker compose -p raspbery -f stacks/unused/firefly.yml up -d --build firefly firefly-cron
+```
+
+`APP_KEY` encrypts data: keep it, a new one makes the database unreadable.
+Open the URL and register; the first account is the admin.
+
+Update the switcher after pushing to the branch:
+`docker compose -p raspbery -f stacks/unused/firefly.yml build --no-cache firefly && docker compose -p raspbery -f stacks/unused/firefly.yml up -d firefly`.
