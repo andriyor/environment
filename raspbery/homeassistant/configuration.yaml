@@ -1,11 +1,9 @@
 
 # default_config minus what's unused here, to save memory: cloud (no Nabu Casa),
-# go2rtc + stream (no cameras), file, usage_prediction, homeassistant_alerts.
-# assist_pipeline + conversation stay: esphome depends on them.
+# go2rtc + stream (no cameras), file, usage_prediction, homeassistant_alerts,
+# and assist_pipeline + conversation (only esphome needed them; esphome is disabled).
 # Recheck the list on upgrades: homeassistant/components/default_config/manifest.json
-assist_pipeline:
 bluetooth:
-conversation:
 dhcp:
 energy:
 history:
