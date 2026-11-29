@@ -10,6 +10,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Kyiv
+      - DOTNET_TieredPGO=0  # skips profile-guided re-JIT, ~17 MB less on rp (2026-11-29 bench)
     volumes:
       - ./jellyfin-config:/config
       - /mnt/storage:/media
