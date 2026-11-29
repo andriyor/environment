@@ -1,8 +1,22 @@
+## Listing installed extensions
+
+[BEXfinder](https://github.com/ch4meleon/BEXfinder) — its built-in browser paths are Linux-only, so on macOS feed it the profile folders via `custom`:
+
+```sh
+git clone https://github.com/ch4meleon/BEXfinder && (cd BEXfinder && go build -o bexfinder .)
+find ~/Library/Application\ Support -maxdepth 5 -type d -name Extensions \( -path '*/Default/*' -o -path '*/Profile */*' \) > /tmp/ext-paths.txt
+BEXfinder/bexfinder custom --file /tmp/ext-paths.txt
+```
+
 ## AD
 
 https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
 
 https://addons.mozilla.org/uk/firefox/addon/ublock-origin/
+
+uBlock Origin Lite (MV3)
+
+https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh
 
 ## Privacy
 
@@ -21,6 +35,18 @@ https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager
 https://chrome.google.com/webstore/detail/onetab/chphlpgkkbolifaimnlloiipkdnihall
 
 https://addons.mozilla.org/en-US/firefox/addon/onetab/
+
+Tab Nodes Tree (vertical tree tabs in side panel)
+
+https://chromewebstore.google.com/detail/iglmibjneogoognfbjpmionndflakpeh
+
+Toby: Tab Manager & Session Saver
+
+https://chromewebstore.google.com/detail/hddnkoipeenegfoeaoibdmnaalmgkpip
+
+Session Buddy
+
+https://chromewebstore.google.com/detail/edacconmaakjimmfgnblocblbcdcpbko
 
 ## VPN
 
@@ -74,6 +100,10 @@ https://chrome.google.com/webstore/detail/youtube-playlist-duration/pijbakhgmhha
 
 https://addons.mozilla.org/en-US/firefox/addon/youtube-playlist-duration-calc/
 
+Return YouTube Dislike
+
+https://chromewebstore.google.com/detail/gebbhagfogifgggkldgodflihgfeippi
+
 Seek Subtitles for YouTube
 
 https://chromewebstore.google.com/detail/seek-subtitles-for-youtub/ghjmdgljbfiiaginabfnaopnocgafffb
@@ -91,6 +121,22 @@ https://chrome.google.com/webstore/detail/web-vitals/ahfhijdlegdabablpippeagghig
 https://chrome.google.com/webstore/detail/visbug/cdockenadnadldjbbgcallicgledbeoc
 
 https://chrome.google.com/webstore/detail/testing-playground/hejbmebodbijjdhflfknehhcgaklhano
+
+Wappalyzer - Technology profiler
+
+https://chromewebstore.google.com/detail/gppongmhjkpfnbhagpmjfkannfbllamg
+
+Query params
+
+https://chromewebstore.google.com/detail/jgacgeahnbmkhdhldifidddbkneahmal
+
+Fonts Ninja
+
+https://chromewebstore.google.com/detail/eljapbgkmlngdpckoiiibecpemleclhh
+
+WhatFont
+
+https://chromewebstore.google.com/detail/jabopobgcpjmedljpbcaablpmlmfcogm
 
 
 JetBrains Toolbox
@@ -161,6 +207,10 @@ https://chrome.google.com/webstore/detail/checker-plus-for-gmail/oeopbcgkkoapgob
 https://chrome.google.com/webstore/detail/copy-as-markdown/fkeaekngjflipcockcnpobkpbbfbhmdn
 
 https://addons.mozilla.org/en-US/firefox/addon/copy-selection-as-markdown/
+
+Obsidian Web Clipper
+
+https://chromewebstore.google.com/detail/cnjifjpddelmedmihgijeibhnjfabmlf
 
 
 ## Firefox theme
