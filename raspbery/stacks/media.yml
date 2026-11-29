@@ -22,6 +22,7 @@ services:
     image: stashapp/stash:latest
     labels:
       - "wud.link.changelog=https://github.com/stashapp/stash/releases"
+      - "wud.watch.digest=true"
     container_name: stash
     restart: unless-stopped
     ## the container's port must be the same with the STASH_PORT in the environment section
