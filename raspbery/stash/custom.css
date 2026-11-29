@@ -105,7 +105,7 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; }
   border-color: rgba(240, 69, 122, 0.35) !important;
 }
 .navbar .nav-link.active svg,
-.navbar .btn.active svg { color: var(--v-accent); }
+.navbar .btn.active svg { color: #fff; }
 
 /* ---------- Buttons ---------- */
 
