@@ -9,7 +9,7 @@
   {
     // Swap defaults: Open Recent is used more often than Open
     "bindings": {
-      "cmd-o": ["projects::OpenRecent", { "create_new_window": true }],
+      "cmd-o": "projects::OpenRecent",
       "alt-cmd-o": "workspace::Open"
     }
   },

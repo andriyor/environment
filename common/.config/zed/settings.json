@@ -8,6 +8,7 @@
 // from the command palette or from `Zed` application menu.
 {
   "disable_ai": false,
+  "default_open_behavior": "new_window", // new projects get a window; already-open ones reuse theirs
   "diff_view_style": "split",
   "project_panel": {
     "dock": "left"
