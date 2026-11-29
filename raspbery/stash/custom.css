@@ -551,3 +551,41 @@ hr { border-color: var(--v-border); }
   color: #fff !important;
 }
 #scrubber-current-position { background: var(--v-accent) !important; }
+
+/* ---------- Dropdown fixes: opaque menus, Stash bg-secondary items, saved filters ---------- */
+
+/* toolbar backdrop-filter makes a stacking context; lift it so popups sit above pagination */
+.filtered-list-toolbar { position: relative; z-index: 30; }
+
+/* nested backdrop-filter does not blur, so menus must be opaque */
+.react-select__menu,
+.dropdown-menu { background: #18141f !important; }
+
+/* Stash renders menu items/inputs with .bg-secondary (gray pills) */
+.dropdown-menu .bg-secondary { background: transparent !important; border: 0 !important; }
+.dropdown-menu .dropdown-item.bg-secondary:hover,
+.dropdown-menu .dropdown-item.bg-secondary:focus { background: rgba(240, 69, 122, 0.16) !important; }
+.dropdown-menu input.bg-secondary {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--v-border) !important;
+}
+
+.saved-filter-list .dropdown-item-container { display: flex; align-items: center; border-radius: 8px; }
+.saved-filter-list .dropdown-item-container:hover { background: rgba(240, 69, 122, 0.12); }
+.saved-filter-list .dropdown-item-container .dropdown-item { flex: 1; background: transparent !important; }
+.saved-filter-list .btn-group { gap: 2px; opacity: 0.55; transition: opacity 0.15s; }
+.saved-filter-list .dropdown-item-container:hover .btn-group { opacity: 1; }
+.saved-filter-list .btn-group .btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--v-muted) !important;
+  border-radius: 6px !important;
+  padding: 2px 7px;
+}
+.saved-filter-list .btn-group .save-button:hover { color: #fff !important; background: rgba(255, 255, 255, 0.1) !important; }
+.saved-filter-list .btn-group .delete-button:hover { color: #ff6b81 !important; background: rgba(229, 72, 77, 0.18) !important; }
+
+/* ---------- Detail page header icons (favorite, links, socials) ---------- */
+
+.name-icons { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.detail-expand-collapse { vertical-align: middle; }
