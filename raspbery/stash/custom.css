@@ -589,3 +589,59 @@ hr { border-color: var(--v-border); }
 
 .name-icons { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
 .detail-expand-collapse { vertical-align: middle; }
+
+/* ---------- Filter sidebar (stock bg-dark panel, gradient section pills) ---------- */
+
+.sidebar {
+  background: rgba(16, 13, 22, 0.85) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 1px solid var(--v-border);
+}
+.sidebar-section { border-bottom: 1px solid var(--v-border); }
+.collapse-header .collapse-button.btn-primary {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: var(--v-muted) !important;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 8px !important;
+  width: 100%;
+  text-align: left;
+}
+.collapse-header .collapse-button.btn-primary:hover {
+  color: #fff !important;
+  background: var(--v-surface-2) !important;
+  filter: none;
+}
+
+/* ---------- Modals: stock bg-dark header/body/footer, Edit Filter criteria ---------- */
+
+.modal-header,
+.modal-body,
+.modal-footer { background: transparent !important; }
+.edit-filter-dialog .card {
+  background: var(--v-surface) !important;
+  border-radius: 10px !important;
+  margin-bottom: 4px;
+}
+.edit-filter-dialog .filter-item-header {
+  background: transparent !important;
+  color: var(--v-text) !important;
+  border: 0 !important;
+}
+.edit-filter-dialog .filter-item-header:hover { background: rgba(240, 69, 122, 0.1) !important; }
+
+/* ---------- Scene edit sticky buttons bar, stash-id pills ---------- */
+
+.edit-buttons-container {
+  background: rgba(16, 13, 22, 0.92) !important;
+  border-bottom: 1px solid var(--v-border);
+}
+.stash-id-pill a {
+  background: var(--v-surface-2) !important;
+  color: var(--v-text) !important;
+}
