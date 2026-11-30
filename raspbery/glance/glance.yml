@@ -152,7 +152,7 @@ pages:
                 title: GitHub
                 css-class: icon-github
                 title-url: https://github.com/pulls
-                cache: 5m
+                cache: 2m # a failed or incomplete search answer is kept for this long
                 url: https://api.github.com/search/issues
                 parameters:
                   q: "is:open is:pr author:andriyor archived:false"
@@ -185,7 +185,11 @@ pages:
                     <a href="https://github.com/notifications" class="{{ if gt $n 0 }}hot{{ end }}">🔔 {{ $n }} unread</a>
                     {{ if gt $rv 0 }}<a href="https://github.com/pulls/review-requested" class="warn">{{ $rv }} to review</a>{{ end }}
                   </div>
-                  <p class="sub">My open PRs · {{ .JSON.Int "total_count" }}</p>
+                  {{ if ne .Response.StatusCode 200 }}
+                    <p class="sub err">GitHub search {{ .Response.Status }}{{ if .JSON.Exists "message" }}: {{ .JSON.String "message" }}{{ end }}</p>
+                  {{ else }}
+                  <p class="sub">My open PRs · {{ .JSON.Int "total_count" }}{{ if .JSON.Bool "incomplete_results" }} <span class="err">(GitHub search timed out, partial)</span>{{ end }}</p>
+                  {{ end }}
                   <ul class="list prs">
                   {{ range .JSON.Array "items" }}
                     <li><a href="{{ .String "html_url" }}" target="_blank" rel="noopener"><span class="dot"></span>

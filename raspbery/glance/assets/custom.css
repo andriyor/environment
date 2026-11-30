@@ -126,3 +126,5 @@
 .links { gap: 1.1rem; }
 .links-pi { margin-top: 2.8rem; }
 .links-web { margin-top: 1.8rem; }
+
+.sub.err, .sub .err { color: var(--color-negative); opacity: 1; text-transform: none; letter-spacing: 0; }
