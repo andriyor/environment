@@ -92,10 +92,28 @@ li.service[data-name="Quote"] .service-container > div > div:last-child .font-bo
 
 /* Runway balance panel (custom.js) */
 .rw-card .service-container { display: none !important; }
-.rw-panel { padding: .1rem .85rem .75rem; color: #cbd5e1; }
-.rw-total { font-size: 1.9rem; font-weight: 250; letter-spacing: -.02em; color: #f8fafc; cursor: pointer; font-variant-numeric: tabular-nums; }
-.rw-equiv { font-size: .8rem; opacity: .6; margin-top: .1rem; font-variant-numeric: tabular-nums; }
-.rw-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
-.rw-chips span { font-size: .72rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); font-variant-numeric: tabular-nums; }
-.rw-meta { font-size: .68rem; opacity: .4; margin-top: .55rem; }
+.rw-panel { padding: .1rem .85rem .8rem; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.rw-label { display: inline-flex; align-items: center; gap: .35rem; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; opacity: .5; }
+.rw-total { font-size: 2rem; font-weight: 250; letter-spacing: -.02em; color: #f8fafc; cursor: pointer; margin-top: .1rem; }
+.rw-equiv { font-size: .78rem; opacity: .55; }
+.rw-rows { margin-top: .75rem; display: grid; gap: .55rem; }
+.rw-row { display: flex; align-items: center; gap: .6rem; }
+.rw-row-main { flex: 1; }
+.rw-row-top { display: flex; justify-content: space-between; font-size: .82rem; }
+.rw-amt { font-weight: 600; color: #f1f5f9; }
+.rw-share { opacity: .5; font-size: .75rem; }
+.rw-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,.07); margin-top: .3rem; overflow: hidden; }
+.rw-bar i { display: block; height: 100%; border-radius: inherit; }
+.rw-badge {
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; flex: none; border-radius: 50%;
+  font-style: normal; font-weight: 700; font-size: .85rem; color: #fff;
+}
+.rw-rate .rw-badge { width: 1.25rem; height: 1.25rem; font-size: .68rem; }
+.rw-badge.rw-UAH, .rw-bar .rw-UAH { background: linear-gradient(135deg, #2563eb, #facc15); }
+.rw-badge.rw-USD, .rw-bar .rw-USD { background: linear-gradient(135deg, #16a34a, #4ade80); }
+.rw-badge.rw-EUR, .rw-bar .rw-EUR { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+.rw-rates { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; margin-top: .85rem; padding-top: .65rem; border-top: 1px solid rgba(255,255,255,.08); }
+.rw-rates > .rw-label { margin-right: auto; }
+.rw-rate { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; opacity: .85; }
+.rw-rate b { font-weight: 600; color: #f1f5f9; }
 .rw-hidden { filter: blur(9px); user-select: none; }

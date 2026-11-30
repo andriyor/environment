@@ -14,21 +14,6 @@
             name: content
             label: due.date
             limit: 8
-    - NBU rates:
-        href: https://bank.gov.ua/ua/markets/exchangerates
-        icon: mdi-cash
-        # from runway-budget, which caches the NBU rates (same rate as the Runway total)
-        widget:
-          type: customapi
-          url: http://runway:3000/api/rates
-          refreshInterval: 3600000
-          mappings:
-            - field: rates.USD
-              label: USD
-              format: float
-            - field: rates.EUR
-              label: EUR
-              format: float
     - Quote:
         icon: mdi-format-quote-open
         widget:
