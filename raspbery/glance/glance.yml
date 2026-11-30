@@ -84,6 +84,7 @@ pages:
             widgets:
               - type: custom-api
                 title: Runway
+                css-class: icon-runway icon-mono
                 title-url: http://raspberrypi.local:8087
                 cache: 5m
                 url: http://runway:3000/api/accounts
@@ -114,6 +115,7 @@ pages:
 
               - type: custom-api
                 title: Todoist
+                css-class: icon-todoist
                 title-url: https://app.todoist.com/app/today
                 cache: 5m
                 url: https://api.todoist.com/api/v1/tasks/filter?query=today%20%7C%20overdue
@@ -130,6 +132,7 @@ pages:
 
               - type: custom-api
                 title: Quote
+                css-class: icon-quote icon-mono
                 title-url: https://readwise.io/dailyreview
                 cache: 10m
                 url: https://readwise.io/api/v2/review/
@@ -145,6 +148,7 @@ pages:
 
               - type: custom-api
                 title: GitHub
+                css-class: icon-github
                 title-url: https://github.com/pulls
                 cache: 5m
                 url: https://api.github.com/search/issues
@@ -194,6 +198,7 @@ pages:
             widgets:
               - type: custom-api
                 title: Home Assistant
+                css-class: icon-ha
                 title-url: http://raspberrypi.local:8123
                 cache: 1m
                 url: http://host.docker.internal:8123/api/template
@@ -252,6 +257,7 @@ pages:
 
               - type: custom-api
                 title: Beszel
+                css-class: icon-beszel
                 title-url: http://raspberrypi.local:9099
                 cache: 1m
                 template: |
@@ -277,6 +283,7 @@ pages:
 
               - type: custom-api
                 title: Jellyfin
+                css-class: icon-jellyfin
                 title-url: http://raspberrypi.local:8096
                 cache: 30m
                 url: http://jellyfin:8096/Items/Counts
@@ -290,6 +297,7 @@ pages:
 
               - type: custom-api
                 title: WUD
+                css-class: icon-wud
                 title-url: http://raspberrypi.local:3010
                 cache: 15m
                 url: http://wud:3000/api/containers
