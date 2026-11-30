@@ -24,25 +24,25 @@
             mappings:
               - field: 0.rate
                 label: USD
-                format: number
+                format: float
           - type: customapi
             url: https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&json
             refreshInterval: 3600000
             mappings:
               - field: 0.rate
                 label: EUR
-                format: number
+                format: float
     - Quote:
         icon: mdi-format-quote-open
         widget:
           type: customapi
-          url: https://zenquotes.io/api/today
+          url: https://dummyjson.com/quotes/random
           refreshInterval: 3600000
           display: list
           mappings:
-            - field: 0.q
+            - field: quote
               label: ""
-            - field: 0.a
+            - field: author
               label: ""
 - Pi:
     - Beszel:

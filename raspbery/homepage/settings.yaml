@@ -2,10 +2,16 @@ title: Home
 theme: dark
 color: slate
 headerStyle: clean
+cardBlur: md
+hideVersion: true
+useEqualHeights: true
 layout:
   Today:
     style: row
     columns: 3
   Pi:
     style: row
-    columns: 3
+    columns: 2
+  Links:
+    style: row
+    columns: 5

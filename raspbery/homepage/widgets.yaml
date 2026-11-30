@@ -1,7 +1,7 @@
 - datetime:
     text_size: xl
     format:
-      dateStyle: full
+      dateStyle: long
       timeStyle: short
       hourCycle: h23
 - openmeteo:
