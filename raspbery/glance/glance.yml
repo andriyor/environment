@@ -5,6 +5,7 @@ server:
 
 document:
   head: |
+    <base target="_blank"> <!-- every link opens a new tab: inside the pi-newtab iframe, sites like GitHub refuse to load -->
     <script src="/assets/custom.js?v=4" defer></script> <!-- bump v= after editing custom.js: Glance caches assets for 2 h -->
 
 branding:
