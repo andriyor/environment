@@ -5,6 +5,7 @@
       timeStyle: short
       hourCycle: h23
 - openmeteo:
+    label: Cherkasy
     latitude: 49.44
     longitude: 32.06
     timezone: Europe/Kiev
