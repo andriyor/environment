@@ -210,8 +210,8 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
 
 - Secrets come from `.env` as `HOMEPAGE_VAR_*`: `HA_TOKEN`, `HOMEPAGE_BESZEL_USER`/`_PASSWORD`
   (Beszel superuser), `HOMEPAGE_TODOIST_TOKEN`, `HOMEPAGE_QBIT_USER`/`_PASSWORD`,
-  `HOMEPAGE_ADGUARD_USER`/`_PASSWORD`, `HOMEPAGE_JELLYFIN_KEY` and `HOMEPAGE_READWISE_TOKEN`; the WUD
-  card reuses `WUD_ADMIN_USER`/`_PASSWORD` and the Karakeep card `KARAKEEP_TOKEN`.
+  `HOMEPAGE_JELLYFIN_KEY` and `HOMEPAGE_READWISE_TOKEN`; the WUD
+  card reuses `WUD_ADMIN_USER`/`_PASSWORD`.
   After editing `.env`, run `docker compose up -d homepage`: a restart doesn't reread it.
 - Fill in credentials before adding a widget that logs in. qBittorrent and AdGuard ban an IP
   after failed logins, empty credentials included. `docker restart qbittorrent` lifts the ban.

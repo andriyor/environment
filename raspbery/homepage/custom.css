@@ -147,6 +147,7 @@ html, body, #__next, #page_wrapper {
   .services-list:has(> li.service[data-name="Beszel"]) { grid-auto-flow: row dense; }
   li.service[data-name="Beszel"] { grid-row: span 2; }
   li.service[data-name="Home Assistant"] { grid-row: span 2; }
+  li.service[data-name="Jellyfin"] { grid-column: span 2; }
 }
 /* cards in a row end at the same line (grid stretches the li; the card fills it) */
 .services-list > li.service { display: flex; flex-direction: column; }
@@ -223,8 +224,4 @@ li.bookmark > a > div > div:first-child { background: transparent !important; pa
 .na-head b { white-space: nowrap; }
 .na-head span { order: 3; flex-basis: 100%; }
 
-/* Today row: Runway and Quote wider than the short Todoist and Karakeep cards */
-@media (min-width: 1024px) {
-  .services-list:has(> li.service[data-name="Runway"]) { grid-template-columns: 1.4fr 1fr 1.4fr .9fr !important; }
-}
 .rw-rates { flex-wrap: nowrap; }

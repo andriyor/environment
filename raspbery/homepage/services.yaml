@@ -45,14 +45,6 @@
             - field: highlights
               label: Highlights
               format: size
-    - Karakeep:
-        href: http://raspberrypi.local:3002
-        icon: karakeep.png
-        widget:
-          type: karakeep
-          url: http://karakeep:3000
-          key: "{{HOMEPAGE_VAR_KARAKEEP_TOKEN}}"
-          fields: ["bookmarks", "lists", "tags"]
 - Pi:
     - Home Assistant:
         href: http://raspberrypi.local:8123
@@ -98,15 +90,6 @@
           version: 2
           systemId: raspberrypi
           fields: ["cpu", "memory", "disk", "temp"]
-    - AdGuard Home:
-        href: http://raspberrypi.local
-        icon: adguard-home.png
-        widget:
-          type: adguard
-          url: http://host.docker.internal:80 # AdGuard runs with network_mode: host
-          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
-          password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
-          fields: ["queries", "blocked", "latency"] # filtered is always 0 here
     - qBittorrent:
         href: http://raspberrypi.local:8095
         icon: qbittorrent.png
