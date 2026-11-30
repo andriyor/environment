@@ -267,3 +267,9 @@ li.bookmark img, li.bookmark svg { width: 1.35rem !important; height: 1.35rem !i
 .services-group, .bookmark-group { padding-top: 0 !important; margin-bottom: .6rem !important; }
 .services-list, .bookmark-list { margin-top: .3rem !important; }
 .service-group-name, .bookmark-group-name { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+/* header: alert pill left, clock centred, weather right */
+#information-widgets-right { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; }
+#na-pill { order: 0; justify-self: start; margin: 0; }
+.information-widget-datetime { order: 1; justify-self: center; text-align: center; }
+.information-widget-openmeteo { order: 2; justify-self: end; }
