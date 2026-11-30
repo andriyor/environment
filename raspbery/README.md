@@ -226,6 +226,10 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
   `local_only`, so the button works on the LAN but not over Tailscale.
 - The Runway card and the NBU rates read `http://runway:3000/api/accounts` and `/api/rates`;
   Runway caches the NBU rates.
+- GitHub card: unread notifications, review requests and my latest open PRs for `andriyor`, from
+  three `customapi` requests with `HOMEPAGE_GITHUB_TOKEN` (classic token; `notifications` +
+  `public_repo` is enough). GitHub rejects requests without a `User-Agent` header. The search API
+  allows 30 requests a minute and each page load makes two, so very frequent new tabs can hit it.
 - The Jellyfin widget needs `version: 2`: Jellyfin 12 accepts the API key only in the
   `Authorization` header.
 - Alerts and power come from the NotchAlert integration in Home Assistant (below). A second
