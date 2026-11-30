@@ -73,14 +73,6 @@
               label: UPS
             - template: "{{ states('switch.sonoff_s60zbtpf') }} · {{ states('sensor.sonoff_s60zbtpf_power') | float(0) | round(0) }} W"
               label: Plug
-    - qBittorrent:
-        href: http://raspberrypi.local:8095
-        icon: qbittorrent.png
-        widget:
-          type: qbittorrent
-          url: http://qbittorrent:8080
-          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
-          password: "{{HOMEPAGE_VAR_QBIT_PASSWORD}}"
     - AdGuard Home:
         href: http://raspberrypi.local
         icon: adguard-home.png
@@ -89,6 +81,15 @@
           url: http://host.docker.internal:80 # AdGuard runs with network_mode: host
           username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
           password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
+          fields: ["queries", "blocked", "latency"] # filtered is always 0 here
+    - qBittorrent:
+        href: http://raspberrypi.local:8095
+        icon: qbittorrent.png
+        widget:
+          type: qbittorrent
+          url: http://qbittorrent:8080
+          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
+          password: "{{HOMEPAGE_VAR_QBIT_PASSWORD}}"
     - Jellyfin:
         href: http://raspberrypi.local:8096
         icon: jellyfin.png

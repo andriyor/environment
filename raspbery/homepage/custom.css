@@ -147,6 +147,10 @@ html, body, #__next, #page_wrapper {
   .services-list:has(> li.service[data-name="Beszel"]) { grid-auto-flow: row dense; }
   li.service[data-name="Beszel"] { grid-row: span 2; }
 }
+/* cards in a row end at the same line (grid stretches the li; the card fills it) */
+.services-list > li.service { display: flex; flex-direction: column; }
+.services-list > li.service > * { flex: 1; }
+.services-list .service-card { height: 100%; }
 .bz-badge { white-space: nowrap; }
 .bz-name { font-size: .95rem; }
 
@@ -164,3 +168,22 @@ li.bookmark > a:hover > div { background: var(--glass-hover) !important; transfo
 li.bookmark img, li.bookmark svg { width: 1.9rem !important; height: 1.9rem !important; }
 .bookmark-name { font-size: .95rem !important; font-weight: 600; }
 li.bookmark > a > div > div:first-child { background: transparent !important; padding-left: .7rem; }
+
+/* ---- polish pass ---- */
+/* header: clock left, weather right */
+#information-widgets-right { justify-content: space-between !important; width: 100%; }
+.information-widget-datetime .tabular-nums { font-size: 2.1rem !important; font-weight: 200; }
+.information-widget-openmeteo { text-align: right; }
+
+/* stock widget blocks: value first, label quiet */
+.service-block { padding: .45rem .3rem !important; border-radius: 10px !important; margin: .2rem !important; }
+.service-block-value {
+  font-weight: 600 !important; font-size: .95rem !important; color: #f1f5f9;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.service-block-label {
+  font-weight: 500 !important; font-size: .6rem !important; letter-spacing: .08em; opacity: .5; white-space: nowrap;
+}
+
+/* card titles: one size, aligned with the icons */
+.service-title-text, .service-name { font-size: .9rem !important; font-weight: 600 !important; }
