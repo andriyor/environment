@@ -202,8 +202,9 @@ Dockerfile expects prebuilt. Agent is the official image.
 
 [gethomepage/homepage](https://github.com/gethomepage/homepage) on http://192.168.1.65:3000, in
 `stacks/monitoring.yml`: the personal start page. Chrome opens it as the new tab through the
-`pi-newtab` extension (`~/git/personal/pi-newtab` on the laptop, not in a repo yet), which shows the
-page in an `<iframe>` instead of redirecting, so the tab doesn't flash.
+`pi-newtab` extension in `homepage/pi-newtab/` (load it with `chrome://extensions` → Developer mode →
+Load unpacked), which shows the page in an `<iframe>` instead of redirecting, so the tab doesn't flash.
+Its background colour matches the theme in `custom.css`; change both together.
 
 Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Meteo for Cherkasy),
 `bookmarks.yaml` (links), `settings.yaml` (layout) and `custom.css` (the dark theme).
