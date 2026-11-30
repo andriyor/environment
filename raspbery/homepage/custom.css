@@ -259,3 +259,11 @@ li.bookmark img, li.bookmark svg { width: 1.35rem !important; height: 1.35rem !i
 .bz-line b { text-align: right; font-weight: 600; color: #f1f5f9; font-variant-numeric: tabular-nums; }
 .bz-line .bz-bar { margin-top: 0; height: 5px; }
 .bz-temp { white-space: nowrap; font-size: .72rem; }
+
+/* tighter vertical rhythm between sections */
+.flex.flex-wrap.items-start:has(> .services-group), .flex.flex-wrap.items-start:has(> .bookmark-group) {
+  margin-top: .4rem !important; margin-bottom: .2rem !important;
+}
+.services-group, .bookmark-group { padding-top: 0 !important; margin-bottom: .6rem !important; }
+.services-list, .bookmark-list { margin-top: .3rem !important; }
+.service-group-name, .bookmark-group-name { margin-top: 0 !important; margin-bottom: 0 !important; }
