@@ -152,3 +152,15 @@ html, body, #__next, #page_wrapper {
 
 /* links: name only, no hostname */
 .bookmark-description { display: none !important; }
+
+/* links: bigger tiles */
+li.bookmark > a { border-radius: 14px !important; }
+li.bookmark > a > div {
+  min-height: 3.4rem; align-items: center;
+  background: var(--glass) !important; border: 1px solid var(--edge); border-radius: 14px !important;
+  transition: background .18s ease, transform .18s ease;
+}
+li.bookmark > a:hover > div { background: var(--glass-hover) !important; transform: translateY(-2px); }
+li.bookmark img, li.bookmark svg { width: 1.9rem !important; height: 1.9rem !important; }
+.bookmark-name { font-size: .95rem !important; font-weight: 600; }
+li.bookmark > a > div > div:first-child { background: transparent !important; padding-left: .7rem; }
