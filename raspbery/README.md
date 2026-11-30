@@ -18,6 +18,8 @@
 
 [getwud/wud: container image updates with release notes links, on 3010](https://github.com/getwud/wud)
 
+[gethomepage/homepage: personal start page and new tab dashboard, on 3000](https://github.com/gethomepage/homepage)
+
 
 # Tools
 
@@ -181,6 +183,48 @@ Dockerfile expects prebuilt. Agent is the official image.
 - For links to the right host, the system's Host in Beszel is `192.168.1.65`; the agent
   connects over WebSocket, so the Host isn't used for the connection.
 
+
+# Homepage
+
+[gethomepage/homepage](https://github.com/gethomepage/homepage) on http://192.168.1.65:3000, in
+`stacks/monitoring.yml`: the personal start page. Chrome opens it as the new tab through the
+`pi-newtab` extension (`~/git/personal/pi-newtab` on the laptop, not in a repo yet), which shows the
+page in an `<iframe>` instead of redirecting, so the tab doesn't flash.
+
+Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Meteo for Cherkasy),
+`bookmarks.yaml` (links), `settings.yaml` (layout) and `custom.css` (the dark theme).
+
+- Secrets come from `.env` as `HOMEPAGE_VAR_*`: `HA_TOKEN`, `HOMEPAGE_BESZEL_USER`/`_PASSWORD`
+  (Beszel superuser), `HOMEPAGE_TODOIST_TOKEN`, `HOMEPAGE_QBIT_USER`/`_PASSWORD`,
+  `HOMEPAGE_ADGUARD_USER`/`_PASSWORD`, `HOMEPAGE_JELLYFIN_KEY` and `HOMEPAGE_READWISE_TOKEN`.
+  After editing `.env`, run `docker compose up -d homepage`: a restart doesn't reread it.
+- Fill in credentials before adding a widget that logs in. qBittorrent and AdGuard ban an IP
+  after failed logins, empty credentials included. `docker restart qbittorrent` lifts the ban.
+- `HOMEPAGE_ALLOWED_HOSTS` lists `raspberrypi.local`, the LAN IP and the Tailscale IP, each with `:3000`.
+- `homepage/custom.js` is gitignored because it holds the plug webhook id, so it has no backup.
+  It draws the Beszel panel, the Runway balance with NBU rates, the Readwise quote and the plug
+  button. It reads data through Homepage's own proxy
+  (`/api/services/proxy?group=…&service=…&index=…`), so tokens stay on the server.
+- Plug button: Home Assistant automation `homepage_plug_toggle`, triggered by a webhook whose id
+  is `homepage_plug_webhook` in `homeassistant/secrets.yaml` (this repo is public). Edit it in
+  `automations.yaml`, not the HA UI, which writes the id in place of `!secret`. The webhook is
+  `local_only`, so the button works on the LAN but not over Tailscale.
+- The Runway card and the NBU rates read `http://runway:3000/api/accounts` and `/api/rates`;
+  Runway caches the NBU rates.
+- The Jellyfin widget needs `version: 2`: Jellyfin 12 accepts the API key only in the
+  `Authorization` header.
+
+Next:
+
+- Obsidian note card: read a note from the private vault repo `andriyor/notes` through
+  `https://api.github.com/repos/andriyor/notes/contents/<path>`, with a fine-grained token that has
+  read-only Contents access to that repo only (`HOMEPAGE_VAR_GITHUB_NOTES_TOKEN`). `custom.js`
+  decodes the base64 content and renders the markdown. It is as fresh as the last vault backup
+  push (about hourly). Candidates: today's journal note `journey/YYYY/YYYY-MM/YYYY-MM-DD.md`, a
+  pinned `dashboard.md`, or open tasks gathered from notes.
+- Back up `custom.js`: move the webhook id out so the file can be committed.
+- Air-raid alerts for Cherkasy (ukrainealarm.com API), the power outage schedule, a calendar
+  (iCal), and the WUD and Karakeep widgets instead of plain links.
 
 # Karakeep
 
