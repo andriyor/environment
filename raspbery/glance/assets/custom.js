@@ -59,6 +59,25 @@
     }
   });
 
+  // Live refresh: Glance renders widgets on the server, so while the tab is open re-fetch the page
+  // content every 20 s and swap in only these widgets (alerts, Home Assistant, Beszel).
+  const LIVE = [".live-header", ".icon-ha", ".icon-beszel"];
+  async function refresh() {
+    if (document.hidden || document.querySelector("[data-hook].pending")) return;
+    try {
+      const html = await (await fetch("/api/pages/home/content/", { cache: "no-store" })).text();
+      const fresh = new DOMParser().parseFromString(html, "text/html");
+      for (const sel of LIVE) {
+        const cur = document.querySelector(`${sel} .widget-content`);
+        const next = fresh.querySelector(`${sel} .widget-content`);
+        if (cur && next && cur.innerHTML !== next.innerHTML) cur.innerHTML = next.innerHTML;
+      }
+      tick();
+    } catch {}
+  }
+  setInterval(refresh, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+
   const ready = () => { tick(); applyBlur(); };
   new MutationObserver(() => { if (document.querySelector("[data-clock]")) ready(); }).observe(document.documentElement, { childList: true, subtree: true });
   ready();
