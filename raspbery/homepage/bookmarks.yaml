@@ -1,0 +1,16 @@
+- Pi:
+    - Karakeep:
+        - href: http://raspberrypi.local:3002
+          icon: karakeep.png
+    - Gatus:
+        - href: http://raspberrypi.local:8090
+          icon: gatus.png
+    - WUD:
+        - href: http://raspberrypi.local:3010
+          icon: whats-up-docker.png
+    - Jellyfin:
+        - href: http://raspberrypi.local:8096
+          icon: jellyfin.png
+    - Filebrowser:
+        - href: http://raspberrypi.local:9090
+          icon: filebrowser.png

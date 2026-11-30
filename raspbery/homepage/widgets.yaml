@@ -1,0 +1,15 @@
+- datetime:
+    text_size: xl
+    format:
+      dateStyle: full
+      timeStyle: short
+      hourCycle: h23
+- openmeteo:
+    latitude: 49.44
+    longitude: 32.06
+    timezone: Europe/Kiev
+    units: metric
+    cache: 15
+- search:
+    provider: google
+    target: _self

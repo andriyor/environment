@@ -1,0 +1,11 @@
+title: Home
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  Today:
+    style: row
+    columns: 3
+  Pi:
+    style: row
+    columns: 3

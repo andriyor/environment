@@ -52,3 +52,6 @@ firefly/
 runway-budget/
 # archivegram: private repo clone, Instagram session, SQLite and media; setup in README "Archivegram"
 archivegram/
+
+# homepage: logs; config yaml is tracked (secrets come from .env)
+homepage/logs/

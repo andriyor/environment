@@ -1,0 +1,63 @@
+- Today:
+    - Todoist:
+        href: https://app.todoist.com/app/today
+        icon: todoist.png
+        widget:
+          type: customapi
+          url: https://api.todoist.com/api/v1/tasks/filter?query=today%20%7C%20overdue
+          refreshInterval: 300000
+          headers:
+            Authorization: Bearer {{HOMEPAGE_VAR_TODOIST_TOKEN}}
+          display: dynamic-list
+          mappings:
+            items: results
+            name: content
+            label: due.date
+            limit: 8
+    - NBU rates:
+        href: https://bank.gov.ua/ua/markets/exchangerates
+        icon: mdi-cash
+        widgets:
+          - type: customapi
+            url: https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json
+            refreshInterval: 3600000
+            mappings:
+              - field: 0.rate
+                label: USD
+                format: number
+          - type: customapi
+            url: https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&json
+            refreshInterval: 3600000
+            mappings:
+              - field: 0.rate
+                label: EUR
+                format: number
+    - Quote:
+        icon: mdi-format-quote-open
+        widget:
+          type: customapi
+          url: https://zenquotes.io/api/today
+          refreshInterval: 3600000
+          display: list
+          mappings:
+            - field: 0.q
+              label: ""
+            - field: 0.a
+              label: ""
+- Pi:
+    - Beszel:
+        href: http://raspberrypi.local:9099
+        icon: beszel.png
+        widget:
+          type: beszel
+          url: http://beszel:8090
+          username: "{{HOMEPAGE_VAR_BESZEL_USER}}"
+          password: "{{HOMEPAGE_VAR_BESZEL_PASSWORD}}"
+          version: 2
+    - Home Assistant:
+        href: http://raspberrypi.local:8123
+        icon: home-assistant.png
+        widget:
+          type: homeassistant
+          url: http://host.docker.internal:8123
+          key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
