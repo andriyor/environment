@@ -317,11 +317,11 @@ pages:
             title: Links
             source: |
               <div class="links">
-                <a href="http://raspberrypi.local:3002"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/karakeep.png">Karakeep</a>
-                <a href="http://raspberrypi.local"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/adguard-home.png">AdGuard Home</a>
-                <a href="http://raspberrypi.local:9090"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/filebrowser.png">Filebrowser</a>
-                <a href="http://raspberrypi.local:8095"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/qbittorrent.png">qBittorrent</a>
-                <a href="http://raspberrypi.local:7878"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png">Radarr</a>
+                <a href="http://raspberrypi.local:3002"><img src="/assets/icons/karakeep.png">Karakeep</a>
+                <a href="http://raspberrypi.local"><img src="/assets/icons/adguard-home.png">AdGuard Home</a>
+                <a href="http://raspberrypi.local:9090"><img src="/assets/icons/filebrowser.png">Filebrowser</a>
+                <a href="http://raspberrypi.local:8095"><img src="/assets/icons/qbittorrent.png">qBittorrent</a>
+                <a href="http://raspberrypi.local:7878"><img src="/assets/icons/radarr.png">Radarr</a>
                 <a href="http://raspberrypi.local:8084">Shelfmark</a>
                 <a href="http://raspberrypi.local:8088">Archivegram</a>
                 <a href="http://raspberrypi.local:5173">Toggl</a>
@@ -333,7 +333,7 @@ pages:
             title: Web
             source: |
               <div class="links">
-                <a href="https://www.reddit.com"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/reddit.png">Reddit</a>
-                <a href="https://x.com"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/x-light.png" class="inv">X</a>
-                <a href="https://github.com"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/github-light.png" class="inv">GitHub</a>
+                <a href="https://www.reddit.com"><img src="/assets/icons/reddit.png">Reddit</a>
+                <a href="https://x.com"><img src="/assets/icons/x-light.svg" class="inv">X</a>
+                <a href="https://github.com"><img src="/assets/icons/github-light.png" class="inv">GitHub</a>
               </div>

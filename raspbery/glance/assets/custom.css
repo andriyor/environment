@@ -114,10 +114,10 @@
 .icon-mono .widget-header::before { background: var(--ink2); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 .icon-runway   { --icon: url("https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/wallet-outline.svg"); }
 .icon-quote    { --icon: url("https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/format-quote-open.svg"); }
-.icon-todoist  { --icon: url("https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/todoist.png"); }
-.icon-github   { --icon: url("https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/github-light.png"); }
-.icon-ha       { --icon: url("https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/home-assistant.png"); }
-.icon-beszel   { --icon: url("https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/beszel.png"); }
-.icon-jellyfin { --icon: url("https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png"); }
-.icon-wud      { --icon: url("https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/whats-up-docker.png"); }
+.icon-todoist  { --icon: url("/assets/icons/todoist.png"); }
+.icon-github   { --icon: url("/assets/icons/github-light.png"); }
+.icon-ha       { --icon: url("/assets/icons/home-assistant.png"); }
+.icon-beszel   { --icon: url("/assets/icons/beszel.png"); }
+.icon-jellyfin { --icon: url("/assets/icons/jellyfin.png"); }
+.icon-wud      { --icon: url("/assets/icons/whats-up-docker.png"); }
 [data-scheme="light"] .icon-github .widget-header::before { filter: invert(1); }

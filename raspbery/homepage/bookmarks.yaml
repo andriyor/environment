@@ -2,19 +2,19 @@
 - Links:
     - Karakeep:
         - href: http://raspberrypi.local:3002
-          icon: karakeep.png
+          icon: /icons/karakeep.png
     - AdGuard Home:
         - href: http://raspberrypi.local
-          icon: adguard-home.png
+          icon: /icons/adguard-home.png
     - Filebrowser:
         - href: http://raspberrypi.local:9090
-          icon: filebrowser.png
+          icon: /icons/filebrowser.png
     - qBittorrent:
         - href: http://raspberrypi.local:8095
-          icon: qbittorrent.png
+          icon: /icons/qbittorrent.png
     - Radarr:
         - href: http://raspberrypi.local:7878
-          icon: radarr.png
+          icon: /icons/radarr.png
     - Shelfmark:
         - href: http://raspberrypi.local:8084
           icon: mdi-bookshelf
@@ -36,10 +36,10 @@
 - Web:
     - Reddit:
         - href: https://www.reddit.com
-          icon: reddit.png
+          icon: /icons/reddit.png
     - X:
         - href: https://x.com
-          icon: x-light.png
+          icon: /icons/x-light.svg
     - GitHub:
         - href: https://github.com
-          icon: github-light.png
+          icon: /icons/github-light.png

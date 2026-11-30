@@ -231,6 +231,9 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
   three `customapi` requests with `HOMEPAGE_GITHUB_TOKEN` (classic token; `notifications` +
   `public_repo` is enough). GitHub rejects requests without a `User-Agent` header. The search API
   allows 30 requests a minute and each page load makes two, so very frequent new tabs can hit it.
+- Icons are local in `icons/` (Homepage `/icons/…`, Glance `/assets/icons/…`): dashboard-icons dropped
+  the GitHub, Home Assistant and X logos, and jsDelivr then answered 200, 403 or 404 depending on
+  the node. Add new icons there instead of linking the CDN.
 - The Jellyfin widget needs `version: 2`: Jellyfin 12 accepts the API key only in the
   `Authorization` header.
 - Alerts and power come from the NotchAlert integration in Home Assistant (below). A second

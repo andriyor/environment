@@ -99,6 +99,7 @@ services:
       - "host.docker.internal:host-gateway" # Home Assistant runs with network_mode: host
     volumes:
       - ./homepage:/app/config
+      - ./icons:/app/public/icons:ro # local icons, see icons/README.md
     environment:
       HOMEPAGE_ALLOWED_HOSTS: raspberrypi.local:3000,192.168.1.65:3000,100.64.210.71:3000
       HOMEPAGE_VAR_HA_TOKEN: ${HA_TOKEN}
@@ -125,6 +126,7 @@ services:
     volumes:
       - ./glance:/app/config:ro
       - ./glance/assets:/app/assets:ro
+      - ./icons:/app/assets/icons:ro
     environment:
       TZ: Europe/Kyiv
       HA_TOKEN: ${HA_TOKEN}
