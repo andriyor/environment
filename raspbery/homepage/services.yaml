@@ -72,3 +72,11 @@
               label: UPS
             - template: "{{ states('switch.sonoff_s60zbtpf') }} · {{ states('sensor.sonoff_s60zbtpf_power') | float(0) | round(0) }} W"
               label: Plug
+    - qBittorrent:
+        href: http://raspberrypi.local:8095
+        icon: qbittorrent.png
+        widget:
+          type: qbittorrent
+          url: http://qbittorrent:8080
+          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
+          password: "{{HOMEPAGE_VAR_QBIT_PASSWORD}}"
