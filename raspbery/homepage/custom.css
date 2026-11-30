@@ -45,14 +45,20 @@ html, body, #__next, #page_wrapper {
 
 #footer { display: none; }
 
-/* quote card: read like a quote, not a data row */
-li.service[data-name="Quote"] .service-container > div > div { background: transparent !important; justify-content: flex-start; }
-li.service[data-name="Quote"] .service-container .text-right { text-align: left; }
-li.service[data-name="Quote"] .service-container > div > div:first-child .font-bold {
-  font-weight: 400; font-style: italic; font-size: .95rem; line-height: 1.45; opacity: .9;
+/* Readwise quote card (custom.js) */
+.rq-card .service-container { display: none !important; }
+.rq-panel { padding: 0 .85rem .7rem; }
+.rq-text {
+  margin: 0; font-style: italic; font-size: .92rem; line-height: 1.45; color: #e2e8f0;
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
 }
-li.service[data-name="Quote"] .service-container > div > div:last-child .font-bold { font-weight: 500; opacity: .55; }
-li.service[data-name="Quote"] .service-container > div > div:last-child .font-bold::before { content: "— "; }
+.rq-foot { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; font-size: .72rem; }
+.rq-src { opacity: .55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rq-next {
+  margin-left: auto; flex: none; padding: .1rem .5rem; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #cbd5e1; font-size: .7rem;
+}
+.rq-next:hover { background: rgba(255,255,255,.1); }
 
 /* plug toggle button (custom.js): grey = off, green = on */
 .plug-btn {

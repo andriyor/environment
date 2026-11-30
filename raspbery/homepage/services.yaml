@@ -15,17 +15,19 @@
             label: due.date
             limit: 8
     - Quote:
+        href: https://readwise.io/dailyreview
         icon: mdi-format-quote-open
+        # custom.js shows one highlight from today's Readwise Daily Review (stock block hidden)
         widget:
           type: customapi
-          url: https://dummyjson.com/quotes/random
+          url: https://readwise.io/api/v2/review/
           refreshInterval: 3600000
-          display: list
+          headers:
+            Authorization: Token {{HOMEPAGE_VAR_READWISE_TOKEN}}
           mappings:
-            - field: quote
-              label: ""
-            - field: author
-              label: ""
+            - field: highlights
+              label: Highlights
+              format: size
     - Runway:
         href: http://raspberrypi.local:8087
         icon: mdi-wallet-outline
