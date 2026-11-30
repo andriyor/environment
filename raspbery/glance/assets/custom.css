@@ -128,3 +128,6 @@
 .links-web { margin-top: 1.8rem; }
 
 .sub.err, .sub .err { color: var(--color-negative); opacity: 1; text-transform: none; letter-spacing: 0; }
+
+.quote-link { display: block; color: inherit; }
+.quote-link:hover .quote { text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: .3em; }

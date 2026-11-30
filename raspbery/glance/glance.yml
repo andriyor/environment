@@ -144,7 +144,8 @@ pages:
                   {{ $h := .JSON.Array "highlights" }}
                   {{ if gt (len $h) 0 }}
                     {{ $q := index $h (mod (now).Minute (len $h)) }}
-                    <blockquote class="quote">{{ $q.String "text" }}</blockquote>
+                    {{/* book highlights carry no URL in the API; readwise.io/open/<id>/ opens the highlight */}}
+                    <a class="quote-link" href="https://readwise.io/open/{{ $q.Int "id" }}/" title="Open this highlight in Readwise"><blockquote class="quote">{{ $q.String "text" }}</blockquote></a>
                     <p class="quote-src">— {{ $q.String "author" }}, <i>{{ $q.String "title" }}</i></p>
                   {{ else }}<p class="muted">No highlights today</p>{{ end }}
 
