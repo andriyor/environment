@@ -1,3 +1,4 @@
+# Pi services without a card (Gatus, Stash and Whisparr left out on purpose)
 - Links:
     - Karakeep:
         - href: http://raspberrypi.local:3002
@@ -8,3 +9,46 @@
     - Filebrowser:
         - href: http://raspberrypi.local:9090
           icon: filebrowser.png
+    - Radarr:
+        - href: http://raspberrypi.local:7878
+          icon: radarr.png
+    - Lidarr:
+        - href: http://raspberrypi.local:8686
+          icon: lidarr.png
+    - Bazarr:
+        - href: http://raspberrypi.local:6767
+          icon: bazarr.png
+    - Prowlarr:
+        - href: http://raspberrypi.local:9696
+          icon: prowlarr.png
+    - Shelfmark:
+        - href: http://raspberrypi.local:8084
+          icon: mdi-bookshelf
+    - Archivegram:
+        - href: http://raspberrypi.local:8088
+          icon: mdi-instagram
+    - Toggl:
+        - href: http://raspberrypi.local:5173
+          icon: mdi-timer-outline
+    - Airtable:
+        - href: http://raspberrypi.local:8000
+          icon: mdi-table
+    - Glisk:
+        - href: http://raspberrypi.local:8089
+          icon: mdi-link-variant
+    - Blog:
+        - href: http://raspberrypi.local:8080
+          icon: mdi-post-outline
+    - InfluxDB:
+        - href: http://raspberrypi.local:8086
+          icon: influxdb.png
+- Web:
+    - Reddit:
+        - href: https://www.reddit.com
+          icon: si-reddit
+    - X:
+        - href: https://x.com
+          icon: si-x
+    - GitHub:
+        - href: https://github.com
+          icon: si-github

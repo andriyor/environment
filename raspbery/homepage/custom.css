@@ -225,3 +225,9 @@ li.bookmark > a > div > div:first-child { background: transparent !important; pa
 .na-head span { order: 3; flex-basis: 100%; }
 
 .rw-rates { flex-wrap: nowrap; }
+
+/* many links: compact tiles, simple-icons in white */
+li.bookmark > a > div { min-height: 2.5rem !important; }
+li.bookmark img, li.bookmark svg { width: 1.35rem !important; height: 1.35rem !important; }
+.bookmark-name { font-size: .82rem !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bookmark-list { row-gap: .35rem; }
