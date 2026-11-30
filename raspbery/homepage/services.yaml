@@ -54,6 +54,8 @@
           username: "{{HOMEPAGE_VAR_BESZEL_USER}}"
           password: "{{HOMEPAGE_VAR_BESZEL_PASSWORD}}"
           version: 2
+          systemId: raspberrypi
+          fields: ["cpu", "memory", "disk", "temp"]
     - Home Assistant:
         href: http://raspberrypi.local:8123
         icon: home-assistant.png
