@@ -250,7 +250,11 @@ Design rules:
 - Values first: numbers bold and white, labels small and muted, one size and weight for card titles.
 - Colour means state: green for fine, amber at 65–85 %, red at 85 % and above and for alerts. The
   only decorative colour is the "aurora" background and the currency badges.
-- Theme: navy base `#0b1020` with glass cards; the same colour is the `pi-newtab` background.
+- Themes: Aurora (dark, navy base `#0b1020` with glass cards; the same colour is the `pi-newtab`
+  background) and Paper (light, the Obsidian Minimal palette: `#fcf5e4` paper, `#e4dcc8` panels,
+  `#262626` ink, `#519d5c` accent, JetBrains Mono). The ☀/☾ button by the weather switches them and
+  is remembered per browser; Paper styles are the `html:not(.dark)` block in `custom.css`. Opening a
+  new tab in Paper flashes the navy `pi-newtab` background first.
 - No gaps: cards fill the grid (Beszel and Home Assistant span two rows). After adding or removing
   a card, check for empty slots.
 - `custom.js` panels touch the page only when their content changed: rewriting it on every
