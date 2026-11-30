@@ -89,3 +89,13 @@ li.service[data-name="Quote"] .service-container > div > div:last-child .font-bo
 .bz-bad { background: linear-gradient(90deg, #e11d48, #fb7185); }
 .bz-foot { display: flex; justify-content: space-between; margin-top: .7rem; opacity: .75; }
 .bz-foot b { color: #f1f5f9; font-weight: 600; margin-left: .3rem; font-variant-numeric: tabular-nums; }
+
+/* Runway balance panel (custom.js) */
+.rw-card .service-container { display: none !important; }
+.rw-panel { padding: .1rem .85rem .75rem; color: #cbd5e1; }
+.rw-total { font-size: 1.9rem; font-weight: 250; letter-spacing: -.02em; color: #f8fafc; cursor: pointer; font-variant-numeric: tabular-nums; }
+.rw-equiv { font-size: .8rem; opacity: .6; margin-top: .1rem; font-variant-numeric: tabular-nums; }
+.rw-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
+.rw-chips span { font-size: .72rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); font-variant-numeric: tabular-nums; }
+.rw-meta { font-size: .68rem; opacity: .4; margin-top: .55rem; }
+.rw-hidden { filter: blur(9px); user-select: none; }

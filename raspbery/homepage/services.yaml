@@ -44,6 +44,23 @@
               label: ""
             - field: author
               label: ""
+    - Runway:
+        href: http://raspberrypi.local:8087
+        icon: mdi-wallet-outline
+        # custom.js renders the balance panel from these two responses (stock blocks hidden)
+        widgets:
+          - type: customapi
+            url: http://runway:3000/api/accounts
+            refreshInterval: 300000
+            mappings:
+              - label: Accounts
+                format: size
+          - type: customapi
+            url: http://runway:3000/api/rates
+            refreshInterval: 3600000
+            mappings:
+              - field: date
+                label: Rates
 - Pi:
     - Beszel:
         href: http://raspberrypi.local:9099

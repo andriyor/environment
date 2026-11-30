@@ -8,7 +8,7 @@ useEqualHeights: true
 layout:
   Today:
     style: row
-    columns: 3
+    columns: 4
   Pi:
     style: row
     columns: 3
