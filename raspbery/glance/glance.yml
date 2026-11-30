@@ -5,7 +5,7 @@ server:
 
 document:
   head: |
-    <script src="/assets/custom.js?v=2" defer></script> <!-- bump v= after editing custom.js: Glance caches assets for 2 h -->
+    <script src="/assets/custom.js?v=3" defer></script> <!-- bump v= after editing custom.js: Glance caches assets for 2 h -->
 
 branding:
   hide-footer: true
@@ -200,7 +200,7 @@ pages:
                 title: Home Assistant
                 css-class: icon-ha
                 title-url: http://raspberrypi.local:8123
-                cache: 1m
+                cache: 5s # short: the plug button re-reads its state after a toggle
                 url: http://host.docker.internal:8123/api/template
                 method: POST
                 headers:

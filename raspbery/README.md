@@ -289,8 +289,9 @@ Config in `glance/`: `glance.yml` (page and widgets) and `assets/` (`custom.css`
 - Template maths takes `int` or `float` only: `.Unix` is `int64` and fails, so times are turned
   into seconds with `(t.Sub $epoch).Seconds`.
 - GitHub search queries go in `parameters:`; `+` in the URL gets re-encoded and finds nothing.
-- Widgets render on the server once per `cache` period; the plug button reloads the page after
-  the webhook to show the new state.
+- Widgets render on the server once per `cache` period. After the plug webhook, `custom.js`
+  re-fetches `/api/pages/home/content/` and swaps in only the new plug button (no reload); the
+  Home Assistant card has `cache: 5s` so the new state shows within a few seconds.
 - Themes are Glance presets: `default` is Aurora, `paper` the Obsidian palette. The ☀ button
   switches between them; the choice is kept in a cookie.
 - Glance caches `/assets` for 2 hours. `custom.css` gets a new `?v=` on every restart (so

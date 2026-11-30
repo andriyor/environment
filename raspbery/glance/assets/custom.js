@@ -33,11 +33,29 @@
     }
     // plug: HA webhook (LAN only); no-cors because HA sends no CORS headers
     const plug = e.target.closest("[data-hook]");
-    if (plug) {
+    if (plug && !plug.disabled) {
+      const wasOn = plug.classList.contains("plug-on");
       plug.disabled = true;
       plug.classList.add("pending");
+      const label = plug.querySelector("span");
+      if (label) label.textContent = "switching…";
       try { await fetch(`${location.protocol}//${location.hostname}:8123/api/webhook/${plug.dataset.hook}`, { method: "POST", mode: "no-cors" }); } catch {}
-      setTimeout(() => location.reload(), 2500); // widgets are server-rendered: reload to show the new state
+      // widgets are server-rendered: re-fetch the page content and swap in only the new plug button
+      for (let i = 0; i < 12; i++) {
+        await new Promise((r) => setTimeout(r, 1200));
+        try {
+          const html = await (await fetch("/api/pages/home/content/", { cache: "no-store" })).text();
+          const fresh = new DOMParser().parseFromString(html, "text/html").querySelector("[data-hook]");
+          if (fresh && fresh.classList.contains("plug-on") !== wasOn) {
+            document.querySelector("[data-hook]")?.replaceWith(fresh);
+            return;
+          }
+        } catch {}
+      }
+      // no change seen: put the old button back
+      plug.disabled = false;
+      plug.classList.remove("pending");
+      if (label) label.textContent = wasOn ? "ON" : "OFF";
     }
   });
 
