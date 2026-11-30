@@ -83,3 +83,8 @@
     - AdGuard Home:
         href: http://raspberrypi.local
         icon: adguard-home.png
+        widget:
+          type: adguard
+          url: http://host.docker.internal:80 # AdGuard runs with network_mode: host
+          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
