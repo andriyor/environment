@@ -45,6 +45,14 @@
             - field: highlights
               label: Highlights
               format: size
+    - Karakeep:
+        href: http://raspberrypi.local:3002
+        icon: karakeep.png
+        widget:
+          type: karakeep
+          url: http://karakeep:3000
+          key: "{{HOMEPAGE_VAR_KARAKEEP_TOKEN}}"
+          fields: ["bookmarks", "lists", "tags"]
 - Pi:
     - Home Assistant:
         href: http://raspberrypi.local:8123

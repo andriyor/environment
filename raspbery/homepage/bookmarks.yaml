@@ -1,7 +1,4 @@
 - Links:
-    - Karakeep:
-        - href: http://raspberrypi.local:3002
-          icon: karakeep.png
     - Filebrowser:
         - href: http://raspberrypi.local:9090
           icon: filebrowser.png
