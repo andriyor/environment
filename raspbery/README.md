@@ -238,6 +238,24 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
   `custom.js` turns that into the header pill (Calm / Alert), a red banner above the cards during
   an alert, and the 24-hour outage strip in the Home Assistant card.
 
+Design rules:
+
+- One screen: the page fits a laptop screen without scrolling. A new card means another one
+  shrinks or goes.
+- Card or link: a card earns its place only if it shows something that changes what I do today.
+  Totals that rarely matter are links (Karakeep, AdGuard and qBittorrent went that way), and
+  always-zero fields are hidden.
+- Order by importance: money (Runway), then tasks, quote, GitHub; in the Pi section power (Home
+  Assistant) first, then Beszel, then media.
+- Values first: numbers bold and white, labels small and muted, one size and weight for card titles.
+- Colour means state: green for fine, amber at 65–85 %, red at 85 % and above and for alerts. The
+  only decorative colour is the "aurora" background and the currency badges.
+- Theme: navy base `#0b1020` with glass cards; the same colour is the `pi-newtab` background.
+- No gaps: cards fill the grid (Beszel and Home Assistant span two rows). After adding or removing
+  a card, check for empty slots.
+- `custom.js` panels touch the page only when their content changed: rewriting it on every
+  mutation sets off the `MutationObserver` again and freezes the tab.
+
 Next:
 
 - Obsidian note card: read a note from the private vault repo `andriyor/notes` through
