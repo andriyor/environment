@@ -71,3 +71,21 @@ li.service[data-name="Quote"] .service-container > div > div:last-child .font-bo
 .plug-btn.plug-pending { cursor: progress; opacity: .75; }
 .plug-btn.plug-pending .plug-dot { animation: plug-pulse 1s ease-in-out infinite; background: #a5b4fc; }
 @keyframes plug-pulse { 50% { opacity: .3; } }
+
+/* Beszel panel (custom.js) */
+.bz-card .service-container { display: none !important; } /* stock value blocks */
+.bz-panel { padding: .2rem .75rem .7rem; font-size: .8rem; color: #cbd5e1; }
+.bz-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; padding-bottom: .6rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.bz-name { font-size: 1.05rem; font-weight: 700; color: #f1f5f9; }
+.bz-badge { font-size: .72rem; font-weight: 600; color: #4ade80; background: rgba(34,197,94,.12); border-radius: 999px; padding: .15rem .6rem; }
+.bz-badge.bz-down { color: #fb7185; background: rgba(244,63,94,.12); }
+.bz-temp { margin-left: auto; font-weight: 600; opacity: .7; }
+.bz-row { display: flex; justify-content: space-between; margin-top: .45rem; opacity: .85; }
+.bz-row b { font-weight: 600; color: #f1f5f9; font-variant-numeric: tabular-nums; }
+.bz-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.07); margin-top: .3rem; overflow: hidden; }
+.bz-bar i { display: block; height: 100%; border-radius: inherit; transition: width .6s ease; }
+.bz-ok { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.bz-warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.bz-bad { background: linear-gradient(90deg, #e11d48, #fb7185); }
+.bz-foot { display: flex; justify-content: space-between; margin-top: .7rem; opacity: .75; }
+.bz-foot b { color: #f1f5f9; font-weight: 600; margin-left: .3rem; font-variant-numeric: tabular-nums; }
