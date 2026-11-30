@@ -118,3 +118,11 @@
           enableBlocks: true
           enableNowPlaying: true
           enableMediaControl: false
+    - WUD:
+        href: http://raspberrypi.local:3010
+        icon: whats-up-docker.png
+        widget:
+          type: whatsupdocker
+          url: http://wud:3000
+          username: "{{HOMEPAGE_VAR_WUD_USER}}"
+          password: "{{HOMEPAGE_VAR_WUD_PASSWORD}}"

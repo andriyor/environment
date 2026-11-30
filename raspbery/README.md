@@ -210,7 +210,8 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
 
 - Secrets come from `.env` as `HOMEPAGE_VAR_*`: `HA_TOKEN`, `HOMEPAGE_BESZEL_USER`/`_PASSWORD`
   (Beszel superuser), `HOMEPAGE_TODOIST_TOKEN`, `HOMEPAGE_QBIT_USER`/`_PASSWORD`,
-  `HOMEPAGE_ADGUARD_USER`/`_PASSWORD`, `HOMEPAGE_JELLYFIN_KEY` and `HOMEPAGE_READWISE_TOKEN`.
+  `HOMEPAGE_ADGUARD_USER`/`_PASSWORD`, `HOMEPAGE_JELLYFIN_KEY` and `HOMEPAGE_READWISE_TOKEN`; the WUD
+  card reuses `WUD_ADMIN_USER`/`_PASSWORD`.
   After editing `.env`, run `docker compose up -d homepage`: a restart doesn't reread it.
 - Fill in credentials before adding a widget that logs in. qBittorrent and AdGuard ban an IP
   after failed logins, empty credentials included. `docker restart qbittorrent` lifts the ban.
@@ -241,7 +242,7 @@ Next:
   push (about hourly). Candidates: today's journal note `journey/YYYY/YYYY-MM/YYYY-MM-DD.md`, a
   pinned `dashboard.md`, or open tasks gathered from notes.
 - Back up `custom.js`: move the webhook id out so the file can be committed.
-- A calendar (iCal), and the WUD and Karakeep widgets instead of plain links.
+- A calendar (iCal), and the Karakeep widget instead of a plain link.
 
 # Karakeep
 
