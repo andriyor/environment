@@ -12,15 +12,6 @@
     - Radarr:
         - href: http://raspberrypi.local:7878
           icon: radarr.png
-    - Lidarr:
-        - href: http://raspberrypi.local:8686
-          icon: lidarr.png
-    - Bazarr:
-        - href: http://raspberrypi.local:6767
-          icon: bazarr.png
-    - Prowlarr:
-        - href: http://raspberrypi.local:9696
-          icon: prowlarr.png
     - Shelfmark:
         - href: http://raspberrypi.local:8084
           icon: mdi-bookshelf
@@ -39,16 +30,13 @@
     - Blog:
         - href: http://raspberrypi.local:8080
           icon: mdi-post-outline
-    - InfluxDB:
-        - href: http://raspberrypi.local:8086
-          icon: influxdb.png
 - Web:
     - Reddit:
         - href: https://www.reddit.com
-          icon: si-reddit
+          icon: reddit.png
     - X:
         - href: https://x.com
-          icon: si-x
+          icon: x-light.png
     - GitHub:
         - href: https://github.com
-          icon: si-github
+          icon: github-light.png
