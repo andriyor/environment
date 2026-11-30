@@ -149,3 +149,6 @@ html, body, #__next, #page_wrapper {
 }
 .bz-badge { white-space: nowrap; }
 .bz-name { font-size: .95rem; }
+
+/* links: name only, no hostname */
+.bookmark-description { display: none !important; }
