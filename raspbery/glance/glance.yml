@@ -317,7 +317,7 @@ pages:
           - type: html
             title: Links
             source: |
-              <div class="links">
+              <div class="links links-pi">
                 <a href="http://raspberrypi.local:3002"><img src="/assets/icons/karakeep.png">Karakeep</a>
                 <a href="http://raspberrypi.local"><img src="/assets/icons/adguard-home.png">AdGuard Home</a>
                 <a href="http://raspberrypi.local:9090"><img src="/assets/icons/filebrowser.png">Filebrowser</a>
@@ -333,7 +333,7 @@ pages:
           - type: html
             title: Web
             source: |
-              <div class="links">
+              <div class="links links-web">
                 <a href="https://www.reddit.com"><img src="/assets/icons/reddit.png">Reddit</a>
                 <a href="https://x.com"><img src="/assets/icons/x-light.svg" class="inv">X</a>
                 <a href="https://github.com"><img src="/assets/icons/github-light.png" class="inv">GitHub</a>

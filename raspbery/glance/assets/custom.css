@@ -121,3 +121,8 @@
 .icon-jellyfin { --icon: url("/assets/icons/jellyfin.png"); }
 .icon-wud      { --icon: url("/assets/icons/whats-up-docker.png"); }
 [data-scheme="light"] .icon-github .widget-header::before { filter: invert(1); }
+
+/* links: room above the rows and between the tiles (html widgets have no wrapper: classes sit on .links) */
+.links { gap: 1.1rem; }
+.links-pi { margin-top: 2.8rem; }
+.links-web { margin-top: 1.8rem; }
