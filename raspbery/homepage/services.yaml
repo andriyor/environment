@@ -49,8 +49,8 @@
     - Home Assistant:
         href: http://raspberrypi.local:8123
         icon: home-assistant.png
-        widget:
-          type: homeassistant
+        widgets:
+        - type: homeassistant
           url: http://host.docker.internal:8123
           key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
           custom:
@@ -62,6 +62,23 @@
               label: UPS
             - template: "{{ states('switch.sonoff_s60zbtpf') }} · {{ states('sensor.sonoff_s60zbtpf_power') | float(0) | round(0) }} W"
               label: Plug
+        # NotchAlert (Черкаський р-н) as one JSON string; custom.js draws the alert pill, banner and outage timeline
+        - type: homeassistant
+          url: http://host.docker.internal:8123
+          key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
+          custom:
+            - label: notchalert
+              template: >-
+                {{ {'level': states('sensor.cherkaskii_r_n_alert_level'),
+                    'threats': state_attr('sensor.cherkaskii_r_n_threat', 'list') or [],
+                    'since': state_attr('binary_sensor.cherkaskii_r_n_air_raid_alert', 'since'),
+                    'drone': is_state('binary_sensor.cherkaskii_r_n_drone_nearby', 'on'),
+                    'km': state_attr('binary_sensor.cherkaskii_r_n_drone_nearby', 'km'),
+                    'targets': states('sensor.cherkaskii_r_n_targets_over_the_oblast') | int(0),
+                    'power': states('sensor.cherkaskii_r_n_power'),
+                    'group': state_attr('sensor.cherkaskii_r_n_power', 'group'),
+                    'intervals': state_attr('sensor.cherkaskii_r_n_power', 'intervals') or [],
+                    'known_until': state_attr('sensor.cherkaskii_r_n_power', 'known_until')} | to_json }}
     - Beszel:
         href: http://raspberrypi.local:9099
         icon: beszel.png

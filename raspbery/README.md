@@ -139,6 +139,20 @@ Custom CSS.
   working in 2027.8.0; needs a fix in the integration.
 
 
+## NotchAlert
+
+[Propeller-Crew/ha-notchalert](https://github.com/Propeller-Crew/ha-notchalert) (custom integration,
+not in HACS here): air-raid alert, threat type, drone nearby, targets over the oblast and the power
+outage schedule for Черкаський р-н, from the «Тривога в нотчі» app. Entities are
+`*.cherkaskii_r_n_*`; the place and the outage group (1.1) are set in the app, and the key is tied to them.
+
+- Installed by copying `custom_components/notchalert` from tag v0.2.0 into
+  `homeassistant/custom_components/` (gitignored, like `bluetti` and `waveshare_ups_hat`). Update the same
+  way with a newer tag, then `docker restart homeassistant`.
+- The key from the app (Settings → Home Assistant) is entered in the integration's config flow and
+  lives in Home Assistant's storage, not here. «Видати новий ключ» in the app invalidates it and HA asks again.
+- It replaced the core `ukraine_alarm` integration, which only had on/off per alert type.
+
 # Memory
 
 - The four .NET arr apps (radarr, lidarr, prowlarr, whisparr) run with
@@ -213,6 +227,10 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
   Runway caches the NBU rates.
 - The Jellyfin widget needs `version: 2`: Jellyfin 12 accepts the API key only in the
   `Authorization` header.
+- Alerts and power come from the NotchAlert integration in Home Assistant (below). A second
+  `homeassistant` widget on the Home Assistant card returns its sensors as one JSON template;
+  `custom.js` turns that into the header pill (Calm / Alert), a red banner above the cards during
+  an alert, and the 24-hour outage strip in the Home Assistant card.
 
 Next:
 
@@ -223,8 +241,7 @@ Next:
   push (about hourly). Candidates: today's journal note `journey/YYYY/YYYY-MM/YYYY-MM-DD.md`, a
   pinned `dashboard.md`, or open tasks gathered from notes.
 - Back up `custom.js`: move the webhook id out so the file can be committed.
-- Air-raid alerts for Cherkasy (ukrainealarm.com API), the power outage schedule, a calendar
-  (iCal), and the WUD and Karakeep widgets instead of plain links.
+- A calendar (iCal), and the WUD and Karakeep widgets instead of plain links.
 
 # Karakeep
 
