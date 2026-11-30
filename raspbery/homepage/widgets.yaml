@@ -10,6 +10,3 @@
     timezone: Europe/Kiev
     units: metric
     cache: 15
-- search:
-    provider: google
-    target: _self
