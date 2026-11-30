@@ -277,8 +277,9 @@ Next:
 # Glance
 
 [glanceapp/glance](https://github.com/glanceapp/glance) on http://192.168.1.65:3001, in
-`stacks/monitoring.yml`: the same dashboard as Homepage rebuilt in Glance (Go), to compare. It uses
-about 12 MB of RAM against Homepage's 160 MB. Homepage on :3000 stays the new tab for now.
+`stacks/monitoring.yml`: the same dashboard as Homepage rebuilt in Glance (Go). It uses about 12 MB
+of RAM against Homepage's 160 MB and is the new tab (`pi-newtab` points at :3001); Homepage on :3000
+stays as a fallback for now.
 
 Config in `glance/`: `glance.yml` (page and widgets) and `assets/` (`custom.css`, `custom.js`).
 
@@ -292,6 +293,9 @@ Config in `glance/`: `glance.yml` (page and widgets) and `assets/` (`custom.css`
 - Template maths takes `int` or `float` only: `.Unix` is `int64` and fails, so times are turned
   into seconds with `(t.Sub $epoch).Seconds`.
 - GitHub search queries go in `parameters:`; `+` in the URL gets re-encoded and finds nothing.
+- While the tab is open, `custom.js` re-fetches `/api/pages/home/content/` every 20 s and swaps in
+  the header (alert pill and banner), Home Assistant and Beszel widgets (classes `live-header`,
+  `icon-ha`, `icon-beszel`), so alerts stay current without a reload.
 - Widgets render on the server once per `cache` period. After the plug webhook, `custom.js`
   re-fetches `/api/pages/home/content/` and swaps in only the new plug button (no reload); the
   Home Assistant card has `cache: 5s` so the new state shows within a few seconds.
