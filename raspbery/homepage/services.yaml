@@ -63,3 +63,12 @@
           type: homeassistant
           url: http://host.docker.internal:8123
           key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
+          custom:
+            - state: sensor.el100v22619120898693_battery_level
+              label: EL100V
+            - template: "{{ (states('sensor.el100v22619120898693_battery_time_in_minutes') | int(0) / 60) | round(1) }} h"
+              label: EL100V left
+            - state: sensor.ups_battery
+              label: UPS
+            - state: sensor.ups_status
+              label: UPS status
