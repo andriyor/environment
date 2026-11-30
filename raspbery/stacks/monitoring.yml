@@ -110,3 +110,30 @@ services:
       HOMEPAGE_VAR_WUD_USER: ${WUD_ADMIN_USER}
       HOMEPAGE_VAR_WUD_PASSWORD: ${WUD_ADMIN_PASSWORD}
       HOMEPAGE_VAR_GITHUB_TOKEN: ${HOMEPAGE_GITHUB_TOKEN}
+
+  # Lighter second dashboard (Go, ~10 MB) built from the same data as Homepage; config in glance/
+  glance:
+    container_name: glance
+    image: glanceapp/glance:v0.8.8
+    labels:
+      - "wud.link.changelog=https://github.com/glanceapp/glance/releases"
+    restart: unless-stopped
+    ports:
+      - "3001:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Home Assistant runs with network_mode: host
+    volumes:
+      - ./glance:/app/config:ro
+      - ./glance/assets:/app/assets:ro
+    environment:
+      TZ: Europe/Kyiv
+      HA_TOKEN: ${HA_TOKEN}
+      HOMEPAGE_BESZEL_USER: ${HOMEPAGE_BESZEL_USER}
+      HOMEPAGE_BESZEL_PASSWORD: ${HOMEPAGE_BESZEL_PASSWORD}
+      HOMEPAGE_TODOIST_TOKEN: ${HOMEPAGE_TODOIST_TOKEN}
+      HOMEPAGE_READWISE_TOKEN: ${HOMEPAGE_READWISE_TOKEN}
+      HOMEPAGE_GITHUB_TOKEN: ${HOMEPAGE_GITHUB_TOKEN}
+      HOMEPAGE_JELLYFIN_KEY: ${HOMEPAGE_JELLYFIN_KEY}
+      WUD_ADMIN_USER: ${WUD_ADMIN_USER}
+      WUD_ADMIN_PASSWORD: ${WUD_ADMIN_PASSWORD}
+      PLUG_WEBHOOK_ID: ${PLUG_WEBHOOK_ID}

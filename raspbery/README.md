@@ -271,6 +271,31 @@ Next:
 - Back up `custom.js`: move the webhook id out so the file can be committed.
 - A calendar (iCal).
 
+# Glance
+
+[glanceapp/glance](https://github.com/glanceapp/glance) on http://192.168.1.65:3001, in
+`stacks/monitoring.yml`: the same dashboard as Homepage rebuilt in Glance (Go), to compare. It uses
+about 12 MB of RAM against Homepage's 160 MB. Homepage on :3000 stays the new tab for now.
+
+Config in `glance/`: `glance.yml` (page and widgets) and `assets/` (`custom.css`, `custom.js`).
+
+- Every card is a `custom-api` widget: the request and the Go template run on the server, so
+  tokens stay there. Secrets are `${VAR}` from `.env` (the same values Homepage uses, plus
+  `PLUG_WEBHOOK_ID`, a copy of `homepage_plug_webhook` from `homeassistant/secrets.yaml`), so all
+  files here are committed.
+- Beszel logs in inside the template (`newRequest … withStringBody … getResponse`) and then
+  reads `systems`; Home Assistant values, NotchAlert and the outage strip come from one
+  `/api/template` POST.
+- Template maths takes `int` or `float` only: `.Unix` is `int64` and fails, so times are turned
+  into seconds with `(t.Sub $epoch).Seconds`.
+- GitHub search queries go in `parameters:`; `+` in the URL gets re-encoded and finds nothing.
+- Widgets render on the server once per `cache` period; the plug button reloads the page after
+  the webhook to show the new state.
+- Themes are Glance presets: `default` is Aurora, `paper` the Obsidian palette. The ☀ button
+  switches between them; the choice is kept in a cookie.
+- Glance caches `/assets` for 2 hours. `custom.css` gets a new `?v=` on every restart (so
+  `docker restart glance` after editing it); `custom.js` is versioned by hand in `glance.yml`.
+
 # Karakeep
 
 [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) on http://192.168.1.65:3002, in

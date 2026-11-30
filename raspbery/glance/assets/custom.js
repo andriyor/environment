@@ -1,0 +1,47 @@
+// Glance extras: live clock, Aurora/Paper toggle (Glance theme presets), plug button, Runway blur.
+// Widgets are server-rendered once per cache period, so this script only adds behaviour.
+(() => {
+  // clock
+  const fmt = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Kyiv" });
+  const tick = () => document.querySelectorAll("[data-clock]").forEach((el) => {
+    const t = fmt.format(new Date()).replace(", ", ", ").replace(" at ", " at ");
+    if (el.textContent !== t) el.textContent = t;
+  });
+  setInterval(tick, 10000);
+
+  // Runway blur, remembered per browser
+  const blurKey = "runway-hidden";
+  const applyBlur = () => {
+    let on = false;
+    try { on = localStorage.getItem(blurKey) === "1"; } catch {}
+    document.querySelectorAll("[data-blur-toggle]").forEach((el) => el.classList.toggle("blurred", on));
+  };
+
+  document.addEventListener("click", async (e) => {
+    const blur = e.target.closest("[data-blur-toggle]");
+    if (blur) {
+      try { localStorage.setItem(blurKey, blur.classList.contains("blurred") ? "0" : "1"); } catch {}
+      applyBlur();
+      return;
+    }
+    // theme: Glance stores the chosen preset; click its picker entry for "paper" / default
+    if (e.target.closest("[data-theme-toggle]")) {
+      const light = document.documentElement.dataset.scheme === "light";
+      const target = document.querySelector(`.theme-preset[data-key="${light ? "default" : "paper"}"]`); // presets from glance.yml
+      if (target) target.click();
+      return;
+    }
+    // plug: HA webhook (LAN only); no-cors because HA sends no CORS headers
+    const plug = e.target.closest("[data-hook]");
+    if (plug) {
+      plug.disabled = true;
+      plug.classList.add("pending");
+      try { await fetch(`${location.protocol}//${location.hostname}:8123/api/webhook/${plug.dataset.hook}`, { method: "POST", mode: "no-cors" }); } catch {}
+      setTimeout(() => location.reload(), 2500); // widgets are server-rendered: reload to show the new state
+    }
+  });
+
+  const ready = () => { tick(); applyBlur(); };
+  new MutationObserver(() => { if (document.querySelector("[data-clock]")) ready(); }).observe(document.documentElement, { childList: true, subtree: true });
+  ready();
+})();

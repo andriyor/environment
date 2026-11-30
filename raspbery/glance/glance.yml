@@ -1,0 +1,331 @@
+# Glance: second dashboard on :3001, a lighter take on Homepage (:3000). Secrets come from .env.
+server:
+  port: 8080
+  assets-path: /app/assets
+
+document:
+  head: |
+    <script src="/assets/custom.js?v=2" defer></script> <!-- bump v= after editing custom.js: Glance caches assets for 2 h -->
+
+branding:
+  hide-footer: true
+
+theme:
+  custom-css-file: /assets/custom.css
+  # Aurora: navy dark (default). Paper: the Obsidian Minimal palette.
+  background-color: 228 49 8
+  primary-color: 234 85 72
+  positive-color: 142 65 55
+  negative-color: 350 80 62
+  contrast-multiplier: 1.15
+  presets:
+    paper:
+      light: true
+      background-color: 43 80 94
+      primary-color: 128 32 47
+      positive-color: 128 32 45
+      negative-color: 350 70 50
+      contrast-multiplier: 1.1
+
+pages:
+  - name: Home
+    width: wide
+    hide-desktop-navigation: true
+    columns:
+      - size: full
+        widgets:
+          # ---------- header: alert pill · clock · weather ----------
+          - type: custom-api
+            frameless: true
+            hide-header: true
+            cache: 1m
+            url: http://host.docker.internal:8123/api/template
+            method: POST
+            headers:
+              Authorization: Bearer ${HA_TOKEN}
+            body-type: json
+            body:
+              template: >-
+                {{ {'level': states('sensor.cherkaskii_r_n_alert_level'),
+                    'threats': state_attr('sensor.cherkaskii_r_n_threat', 'list') or [],
+                    'since': state_attr('binary_sensor.cherkaskii_r_n_air_raid_alert', 'since') or '',
+                    'drone': is_state('binary_sensor.cherkaskii_r_n_drone_nearby', 'on'),
+                    'targets': states('sensor.cherkaskii_r_n_targets_over_the_oblast') | int(0)} | to_json }}
+            subrequests:
+              weather:
+                url: https://api.open-meteo.com/v1/forecast?latitude=49.44&longitude=32.06&current=temperature_2m,weather_code&timezone=Europe%2FKyiv
+            template: |
+              {{ $lvl := .JSON.String "level" }}
+              {{ $w := .Subrequest "weather" }}
+              <div class="hd">
+                {{ if or (eq $lvl "red") (eq $lvl "yellow") }}
+                  <span class="pill pill-{{ $lvl }}"><i></i>Alert</span>
+                {{ else if eq $lvl "none" }}
+                  <span class="pill pill-calm"><i></i>Calm{{ if gt (.JSON.Int "targets") 0 }} · {{ .JSON.Int "targets" }} targets{{ end }}</span>
+                {{ else }}
+                  <span class="pill"><i></i>No alert data</span>
+                {{ end }}
+                <span class="hd-clock" data-clock>{{ (now).Local | formatTime "Monday, January 2 at 15:04" }}</span>
+                <span class="hd-weather">Cherkasy, {{ printf "%.1f" ($w.JSON.Float "current.temperature_2m") }}°C
+                  <button class="theme-btn" type="button" data-theme-toggle title="Switch theme">☀</button></span>
+              </div>
+              {{ if or (eq $lvl "red") (eq $lvl "yellow") }}
+                <div class="banner banner-{{ $lvl }}">
+                  {{ if eq $lvl "red" }}Air-raid alert{{ else }}Alert (yellow){{ end }}
+                  {{ $s := .JSON.String "since" }}{{ if $s }} · since {{ (parseTime "RFC3339" $s).Local | formatTime "15:04" }}{{ end }}
+                  {{ range .JSON.Array "threats" }} · {{ .String "" }}{{ end }}
+                  {{ if .JSON.Bool "drone" }} · Drone nearby{{ end }}
+                </div>
+              {{ end }}
+
+          # ---------- Today ----------
+          - type: split-column
+            max-columns: 4
+            widgets:
+              - type: custom-api
+                title: Runway
+                title-url: http://raspberrypi.local:8087
+                cache: 5m
+                url: http://runway:3000/api/accounts
+                subrequests:
+                  rates:
+                    url: http://runway:3000/api/rates
+                template: |
+                  {{ $r := .Subrequest "rates" }}
+                  {{ $usd := $r.JSON.Float "rates.USD" }}{{ $eur := $r.JSON.Float "rates.EUR" }}
+                  {{ $uah := 0.0 }}{{ $u := 0.0 }}{{ $e := 0.0 }}
+                  {{ range .JSON.Array "" }}
+                    {{ $c := .String "currency" }}{{ $b := .Float "balance" }}
+                    {{ if eq $c "UAH" }}{{ $uah = add $uah $b }}{{ else if eq $c "USD" }}{{ $u = add $u $b }}{{ else if eq $c "EUR" }}{{ $e = add $e $b }}{{ end }}
+                  {{ end }}
+                  {{ $total := add $uah (add (mul $u $usd) (mul $e $eur)) }}
+                  <div class="rw" data-blur-toggle>
+                    <div class="rw-total">₴{{ formatNumber (toInt $total) }}</div>
+                    <div class="rw-equiv">≈ ${{ formatNumber (toInt (div $total $usd)) }} · €{{ formatNumber (toInt (div $total $eur)) }}</div>
+                    <div class="chips">
+                      <span><b class="cur uah">₴</b>{{ formatNumber (toInt $uah) }}</span>
+                      <span><b class="cur usd">$</b>{{ formatNumber (toInt $u) }}</span>
+                      <span><b class="cur eur">€</b>{{ formatNumber (toInt $e) }}</span>
+                    </div>
+                  </div>
+                  <div class="rw-rates">NBU {{ $r.JSON.String "date" }}
+                    <span><b class="cur usd">$</b>{{ printf "%.2f" $usd }}</span>
+                    <span><b class="cur eur">€</b>{{ printf "%.2f" $eur }}</span></div>
+
+              - type: custom-api
+                title: Todoist
+                title-url: https://app.todoist.com/app/today
+                cache: 5m
+                url: https://api.todoist.com/api/v1/tasks/filter?query=today%20%7C%20overdue
+                headers:
+                  Authorization: Bearer ${HOMEPAGE_TODOIST_TOKEN}
+                template: |
+                  {{ $t := .JSON.Array "results" }}
+                  {{ if eq (len $t) 0 }}<p class="muted">Nothing due today</p>{{ end }}
+                  <ul class="list">
+                  {{ range $t }}
+                    <li><span>{{ .String "content" }}</span><em>{{ .String "due.date" }}</em></li>
+                  {{ end }}
+                  </ul>
+
+              - type: custom-api
+                title: Quote
+                title-url: https://readwise.io/dailyreview
+                cache: 10m
+                url: https://readwise.io/api/v2/review/
+                headers:
+                  Authorization: Token ${HOMEPAGE_READWISE_TOKEN}
+                template: |
+                  {{ $h := .JSON.Array "highlights" }}
+                  {{ if gt (len $h) 0 }}
+                    {{ $q := index $h (mod (now).Minute (len $h)) }}
+                    <blockquote class="quote">{{ $q.String "text" }}</blockquote>
+                    <p class="quote-src">— {{ $q.String "author" }}, <i>{{ $q.String "title" }}</i></p>
+                  {{ else }}<p class="muted">No highlights today</p>{{ end }}
+
+              - type: custom-api
+                title: GitHub
+                title-url: https://github.com/pulls
+                cache: 5m
+                url: https://api.github.com/search/issues
+                parameters:
+                  q: "is:open is:pr author:andriyor archived:false"
+                  sort: updated
+                  per_page: "4"
+                headers:
+                  Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
+                  Accept: application/vnd.github+json
+                  User-Agent: glance-dashboard
+                subrequests:
+                  notes:
+                    url: https://api.github.com/notifications?per_page=50
+                    headers:
+                      Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
+                      Accept: application/vnd.github+json
+                      User-Agent: glance-dashboard
+                  reviews:
+                    url: https://api.github.com/search/issues
+                    parameters:
+                      q: "is:open is:pr review-requested:andriyor archived:false"
+                      per_page: "1"
+                    headers:
+                      Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
+                      Accept: application/vnd.github+json
+                      User-Agent: glance-dashboard
+                template: |
+                  {{ $n := len ((.Subrequest "notes").JSON.Array "") }}
+                  {{ $rv := (.Subrequest "reviews").JSON.Int "total_count" }}
+                  <div class="chips">
+                    <a href="https://github.com/notifications" class="{{ if gt $n 0 }}hot{{ end }}">🔔 {{ $n }} unread</a>
+                    {{ if gt $rv 0 }}<a href="https://github.com/pulls/review-requested" class="warn">{{ $rv }} to review</a>{{ end }}
+                  </div>
+                  <p class="sub">My open PRs · {{ .JSON.Int "total_count" }}</p>
+                  <ul class="list prs">
+                  {{ range .JSON.Array "items" }}
+                    <li><a href="{{ .String "html_url" }}" target="_blank" rel="noopener"><span class="dot"></span>
+                      <span class="pr"><b>{{ .String "title" }}</b><small>{{ trimPrefix "https://api.github.com/repos/" (.String "repository_url") }}#{{ .Int "number" }}</small></span>
+                      <em {{ .String "updated_at" | parseTime "RFC3339" | toRelativeTime }}></em></a></li>
+                  {{ end }}
+                  </ul>
+
+          # ---------- Pi ----------
+          - type: split-column
+            max-columns: 4
+            widgets:
+              - type: custom-api
+                title: Home Assistant
+                title-url: http://raspberrypi.local:8123
+                cache: 1m
+                url: http://host.docker.internal:8123/api/template
+                method: POST
+                headers:
+                  Authorization: Bearer ${HA_TOKEN}
+                body-type: json
+                body:
+                  template: >-
+                    {{ {'el100v': states('sensor.el100v22619120898693_battery_level'),
+                        'el100v_min': states('sensor.el100v22619120898693_battery_time_in_minutes') | int(0),
+                        'ups': states('sensor.ups_battery'),
+                        'plug': states('switch.sonoff_s60zbtpf'),
+                        'plug_w': states('sensor.sonoff_s60zbtpf_power') | float(0) | round(0),
+                        'power': states('sensor.cherkaskii_r_n_power'),
+                        'group': state_attr('sensor.cherkaskii_r_n_power', 'group') or '',
+                        'intervals': state_attr('sensor.cherkaskii_r_n_power', 'intervals') or []} | to_json }}
+                template: |
+                  <div class="blocks">
+                    <div><b>{{ .JSON.String "el100v" }} %</b><small>EL100V</small></div>
+                    <div><b>{{ printf "%.1f" (div (toFloat (.JSON.Int "el100v_min")) 60) }} h</b><small>EL100V left</small></div>
+                    <div><b>{{ .JSON.String "ups" }} %</b><small>UPS</small></div>
+                  </div>
+                  {{ $on := eq (.JSON.String "plug") "on" }}
+                  <button type="button" class="plug {{ if $on }}plug-on{{ end }}" data-hook="${PLUG_WEBHOOK_ID}">
+                    <i></i>Plug socket<span>{{ if $on }}ON{{ else }}OFF{{ end }} · {{ printf "%.0f" (.JSON.Float "plug_w") }} W</span></button>
+                  {{/* times as float seconds via Time.Sub(...).Seconds: .Unix is int64, which add/sub/mul reject */}}
+                  {{ $epoch := parseTime "unix" "0" }}
+                  {{ $now := ((now).Sub $epoch).Seconds }}
+                  {{ $start := (((now) | formatTime "2006-01-02T15:00:00Z07:00" | parseTime "RFC3339").Sub $epoch).Seconds }}{{ $span := 86400.0 }}
+                  {{ $next := "" }}{{ $cur := "" }}
+                  {{ range .JSON.Array "intervals" }}
+                    {{ $s := ((parseTime "RFC3339" (.String "start")).Sub $epoch).Seconds }}{{ $e := ((parseTime "RFC3339" (.String "end")).Sub $epoch).Seconds }}
+                    {{ if and (le $s $now) (gt $e $now) }}{{ $cur = .String "end" }}{{ end }}
+                    {{ if and (gt $s $now) (eq $next "") }}{{ $next = .String "start" }}{{ end }}
+                  {{ end }}
+                  <div class="power">
+                    <div class="power-head">
+                      {{ if $cur }}<b class="off">No power until {{ (parseTime "RFC3339" $cur).Local | formatTime "15:04" }}</b>
+                      {{ else if $next }}<b>Power on until {{ (parseTime "RFC3339" $next).Local | formatTime "15:04" }}</b>
+                      {{ else }}<b>Power on, no outages scheduled</b>{{ end }}
+                      <em>group {{ .JSON.String "group" }}</em></div>
+                    <div class="strip">
+                      {{ range .JSON.Array "intervals" }}
+                        {{ $s := ((parseTime "RFC3339" (.String "start")).Sub $epoch).Seconds }}{{ $e := ((parseTime "RFC3339" (.String "end")).Sub $epoch).Seconds }}
+                        {{ if lt $s $start }}{{ $s = $start }}{{ end }}
+                        {{ if gt $e (add $start $span) }}{{ $e = add $start $span }}{{ end }}
+                        {{ if gt $e $s }}
+                          <i class="{{ .String "state" }}" style="left:{{ printf "%.2f" (div (mul (sub $s $start) 100.0) $span) }}%;width:{{ printf "%.2f" (div (mul (sub $e $s) 100.0) $span) }}%"
+                             title="{{ (parseTime "RFC3339" (.String "start")).Local | formatTime "15:04" }}–{{ (parseTime "RFC3339" (.String "end")).Local | formatTime "15:04" }}"></i>
+                        {{ end }}
+                      {{ end }}
+                      <u style="left:{{ printf "%.2f" (div (mul (sub $now $start) 100.0) $span) }}%"></u>
+                    </div>
+                  </div>
+
+              - type: custom-api
+                title: Beszel
+                title-url: http://raspberrypi.local:9099
+                cache: 1m
+                template: |
+                  {{ $auth := newRequest "http://beszel:8090/api/collections/_superusers/auth-with-password"
+                       | withHeader "Content-Type" "application/json"
+                       | withStringBody `{"identity":"${HOMEPAGE_BESZEL_USER}","password":"${HOMEPAGE_BESZEL_PASSWORD}"}`
+                       | getResponse }}
+                  {{ $sys := newRequest "http://beszel:8090/api/collections/systems/records"
+                       | withHeader "Authorization" ($auth.JSON.String "token")
+                       | getResponse }}
+                  {{ range $sys.JSON.Array "items" }}
+                    <div class="bz-head"><b>{{ .String "name" }}</b>
+                      <span class="pill {{ if eq (.String "status") "up" }}pill-calm{{ end }}"><i></i>{{ if eq (.String "status") "up" }}Online {{ toInt (div (toFloat (.Int "info.u")) 86400.0) }}d{{ else }}{{ .String "status" }}{{ end }}</span>
+                      <em>{{ printf "%.0f" (.Float "info.dt") }}°C</em></div>
+                    <div class="bars">
+                      <span>CPU</span><div class="bar"><i class="{{ if ge (.Float "info.cpu") 85.0 }}bad{{ else if ge (.Float "info.cpu") 65.0 }}warn{{ end }}" style="width:{{ printf "%.0f" (.Float "info.cpu") }}%"></i></div><b>{{ printf "%.0f" (.Float "info.cpu") }}%</b>
+                      <span>Memory</span><div class="bar"><i class="{{ if ge (.Float "info.mp") 85.0 }}bad{{ else if ge (.Float "info.mp") 65.0 }}warn{{ end }}" style="width:{{ printf "%.0f" (.Float "info.mp") }}%"></i></div><b>{{ printf "%.0f" (.Float "info.mp") }}%</b>
+                      <span>Disk</span><div class="bar"><i class="{{ if ge (.Float "info.dp") 85.0 }}bad{{ else if ge (.Float "info.dp") 65.0 }}warn{{ end }}" style="width:{{ printf "%.0f" (.Float "info.dp") }}%"></i></div><b>{{ printf "%.0f" (.Float "info.dp") }}%</b>
+                      {{ if .Exists "info.efs.NAS" }}<span>NAS</span><div class="bar"><i class="{{ if ge (.Float "info.efs.NAS") 85.0 }}bad{{ else if ge (.Float "info.efs.NAS") 65.0 }}warn{{ end }}" style="width:{{ printf "%.0f" (.Float "info.efs.NAS") }}%"></i></div><b>{{ printf "%.0f" (.Float "info.efs.NAS") }}%</b>{{ end }}
+                      {{ if .Exists "info.efs.Storage" }}<span>Storage</span><div class="bar"><i class="{{ if ge (.Float "info.efs.Storage") 85.0 }}bad{{ else if ge (.Float "info.efs.Storage") 65.0 }}warn{{ end }}" style="width:{{ printf "%.0f" (.Float "info.efs.Storage") }}%"></i></div><b>{{ printf "%.0f" (.Float "info.efs.Storage") }}%</b>{{ end }}
+                    </div>
+                  {{ end }}
+
+              - type: custom-api
+                title: Jellyfin
+                title-url: http://raspberrypi.local:8096
+                cache: 30m
+                url: http://jellyfin:8096/Items/Counts
+                headers:
+                  Authorization: MediaBrowser Token="${HOMEPAGE_JELLYFIN_KEY}"
+                template: |
+                  <div class="blocks">
+                    <div><b>{{ .JSON.Int "MovieCount" }}</b><small>Movies</small></div>
+                    <div><b>{{ .JSON.Int "SongCount" }}</b><small>Songs</small></div>
+                  </div>
+
+              - type: custom-api
+                title: WUD
+                title-url: http://raspberrypi.local:3010
+                cache: 15m
+                url: http://wud:3000/api/containers
+                basic-auth:
+                  username: ${WUD_ADMIN_USER}
+                  password: ${WUD_ADMIN_PASSWORD}
+                template: |
+                  {{ $all := .JSON.Array "" }}{{ $up := 0 }}
+                  {{ range $all }}{{ if .Bool "updateAvailable" }}{{ $up = add (toFloat $up) 1.0 | toInt }}{{ end }}{{ end }}
+                  <div class="blocks">
+                    <div><b>{{ len $all }}</b><small>Monitoring</small></div>
+                    <div><b>{{ $up }}</b><small>Updates</small></div>
+                  </div>
+
+          # ---------- Links ----------
+          - type: html
+            title: Links
+            source: |
+              <div class="links">
+                <a href="http://raspberrypi.local:3002"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/karakeep.png">Karakeep</a>
+                <a href="http://raspberrypi.local"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/adguard-home.png">AdGuard Home</a>
+                <a href="http://raspberrypi.local:9090"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/filebrowser.png">Filebrowser</a>
+                <a href="http://raspberrypi.local:8095"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/qbittorrent.png">qBittorrent</a>
+                <a href="http://raspberrypi.local:7878"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png">Radarr</a>
+                <a href="http://raspberrypi.local:8084">Shelfmark</a>
+                <a href="http://raspberrypi.local:8088">Archivegram</a>
+                <a href="http://raspberrypi.local:5173">Toggl</a>
+                <a href="http://raspberrypi.local:8000">Airtable</a>
+                <a href="http://raspberrypi.local:8089">Glisk</a>
+                <a href="http://raspberrypi.local:8080">Blog</a>
+              </div>
+          - type: html
+            title: Web
+            source: |
+              <div class="links">
+                <a href="https://www.reddit.com"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/reddit.png">Reddit</a>
+                <a href="https://x.com"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/x-light.png" class="inv">X</a>
+                <a href="https://github.com"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/github-light.png" class="inv">GitHub</a>
+              </div>
