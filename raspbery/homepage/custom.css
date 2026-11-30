@@ -252,3 +252,10 @@ li.bookmark img, li.bookmark svg { width: 1.35rem !important; height: 1.35rem !i
 .gh-pr em { font-style: normal; font-size: .66rem; opacity: .45; flex: none; }
 /* grid items may shrink below their content (long PR titles otherwise widen the column) */
 .services-list > li.service, .gh-panel, .gh-pr { min-width: 0; }
+
+/* compact Beszel: one line per metric */
+.bz-line { display: grid; grid-template-columns: 4.2rem 1fr 2.4rem; align-items: center; gap: .5rem; margin-top: .4rem; font-size: .76rem; }
+.bz-line span { opacity: .7; }
+.bz-line b { text-align: right; font-weight: 600; color: #f1f5f9; font-variant-numeric: tabular-nums; }
+.bz-line .bz-bar { margin-top: 0; height: 5px; }
+.bz-temp { white-space: nowrap; font-size: .72rem; }
