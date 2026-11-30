@@ -80,3 +80,6 @@
           url: http://qbittorrent:8080
           username: "{{HOMEPAGE_VAR_QBIT_USER}}"
           password: "{{HOMEPAGE_VAR_QBIT_PASSWORD}}"
+    - AdGuard Home:
+        href: http://raspberrypi.local
+        icon: adguard-home.png
