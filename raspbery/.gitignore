@@ -55,3 +55,4 @@ archivegram/
 
 # homepage: logs; config yaml is tracked (secrets come from .env)
 homepage/logs/
+homepage/custom.js

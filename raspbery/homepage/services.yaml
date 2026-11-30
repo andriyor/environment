@@ -70,5 +70,5 @@
               label: EL100V left
             - state: sensor.ups_battery
               label: UPS
-            - state: sensor.ups_status
-              label: UPS status
+            - template: "{{ states('switch.sonoff_s60zbtpf') }} · {{ states('sensor.sonoff_s60zbtpf_power') | float(0) | round(0) }} W"
+              label: Plug

@@ -53,3 +53,15 @@ li.service[data-name="Quote"] .service-container > div > div:first-child .font-b
 }
 li.service[data-name="Quote"] .service-container > div > div:last-child .font-bold { font-weight: 500; opacity: .55; }
 li.service[data-name="Quote"] .service-container > div > div:last-child .font-bold::before { content: "— "; }
+
+/* plug toggle button (custom.js) */
+.plug-btn {
+  margin: .25rem .25rem .1rem; padding: .45rem .9rem; border-radius: 10px;
+  background: rgba(99,102,241,.18); border: 1px solid rgba(129,140,248,.35);
+  color: #e0e7ff; font-size: .8rem; font-weight: 600; cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.plug-btn:hover { background: rgba(99,102,241,.3); }
+.plug-btn:active { transform: scale(.97); }
+.plug-btn:disabled { opacity: .5; cursor: progress; }
+.plug-btn.plug-err { border-color: rgba(244,63,94,.6); }
