@@ -125,14 +125,6 @@
           version: 2
           systemId: raspberrypi
           fields: ["cpu", "memory", "disk", "temp"]
-    - qBittorrent:
-        href: http://raspberrypi.local:8095
-        icon: qbittorrent.png
-        widget:
-          type: qbittorrent
-          url: http://qbittorrent:8080
-          username: "{{HOMEPAGE_VAR_QBIT_USER}}"
-          password: "{{HOMEPAGE_VAR_QBIT_PASSWORD}}"
     - Jellyfin:
         href: http://raspberrypi.local:8096
         icon: jellyfin.png
@@ -142,8 +134,8 @@
           key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
           version: 2 # Jellyfin 12+
           enableBlocks: true
-          enableNowPlaying: true
-          enableMediaControl: false
+          enableNowPlaying: false
+          fields: ["movies", "songs"]
     - WUD:
         href: http://raspberrypi.local:3010
         icon: whats-up-docker.png

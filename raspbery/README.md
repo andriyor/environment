@@ -209,7 +209,7 @@ Config in `homepage/`: `services.yaml` (cards), `widgets.yaml` (clock, Open-Mete
 `bookmarks.yaml` (links), `settings.yaml` (layout) and `custom.css` (the dark theme).
 
 - Secrets come from `.env` as `HOMEPAGE_VAR_*`: `HA_TOKEN`, `HOMEPAGE_BESZEL_USER`/`_PASSWORD`
-  (Beszel superuser), `HOMEPAGE_TODOIST_TOKEN`, `HOMEPAGE_QBIT_USER`/`_PASSWORD`,
+  (Beszel superuser), `HOMEPAGE_TODOIST_TOKEN`,
   `HOMEPAGE_JELLYFIN_KEY` and `HOMEPAGE_READWISE_TOKEN`; the WUD
   card reuses `WUD_ADMIN_USER`/`_PASSWORD`.
   After editing `.env`, run `docker compose up -d homepage`: a restart doesn't reread it.
