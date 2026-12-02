@@ -131,3 +131,6 @@
 
 .quote-link { display: block; color: inherit; }
 .quote-link:hover .quote { text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: .3em; }
+
+/* the `lazy` page only feeds Home's lazy cards (custom.js): keep it out of the navigation */
+a.nav-item[href="/lazy"], .mobile-navigation a[href="/lazy"] { display: none; }

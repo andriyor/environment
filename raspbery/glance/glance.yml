@@ -6,7 +6,7 @@ server:
 document:
   head: |
     <base target="_blank"> <!-- every link opens a new tab: inside the pi-newtab iframe, sites like GitHub refuse to load -->
-    <script src="/assets/custom.js?v=4" defer></script> <!-- bump v= after editing custom.js: Glance caches assets for 2 h -->
+    <script src="/assets/custom.js?v=6" defer></script> <!-- bump v= after editing custom.js: Glance caches assets for 2 h -->
 
 branding:
   hide-footer: true
@@ -115,22 +115,13 @@ pages:
                     <span><b class="cur usd">$</b>{{ printf "%.2f" $usd }}</span>
                     <span><b class="cur eur">€</b>{{ printf "%.2f" $eur }}</span></div>
 
+              # Todoist answers in ~0.7 s, so it loads after the page too (from the `lazy` page, like GitHub).
               - type: custom-api
                 title: Todoist
                 css-class: icon-todoist
                 title-url: https://app.todoist.com/app/today
-                cache: 5m
-                url: https://api.todoist.com/api/v1/tasks/filter?query=today%20%7C%20overdue
-                headers:
-                  Authorization: Bearer ${HOMEPAGE_TODOIST_TOKEN}
-                template: |
-                  {{ $t := .JSON.Array "results" }}
-                  {{ if eq (len $t) 0 }}<p class="muted">Nothing due today</p>{{ end }}
-                  <ul class="list">
-                  {{ range $t }}
-                    <li><span>{{ .String "content" }}</span><em>{{ .String "due.date" }}</em></li>
-                  {{ end }}
-                  </ul>
+                cache: 24h
+                template: <p class="muted" data-lazy>Loading…</p>
 
               - type: custom-api
                 title: Quote
@@ -149,55 +140,13 @@ pages:
                     <p class="quote-src">— {{ $q.String "author" }}, <i>{{ $q.String "title" }}</i></p>
                   {{ else }}<p class="muted">No highlights today</p>{{ end }}
 
-              - type: custom-api
+              # The GitHub search API takes 1-3 s, so this card loads after the page: custom.js fills it from the `lazy` page below.
+              - type: custom-api # no url: a static template, so it renders instantly as a titled card (html widgets have no header)
                 title: GitHub
                 css-class: icon-github
                 title-url: https://github.com/pulls
-                cache: 2m # a failed or incomplete search answer is kept for this long
-                url: https://api.github.com/search/issues
-                parameters:
-                  q: "is:open is:pr author:andriyor archived:false"
-                  sort: updated
-                  per_page: "4"
-                headers:
-                  Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
-                  Accept: application/vnd.github+json
-                  User-Agent: glance-dashboard
-                subrequests:
-                  notes:
-                    url: https://api.github.com/notifications?per_page=50
-                    headers:
-                      Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
-                      Accept: application/vnd.github+json
-                      User-Agent: glance-dashboard
-                  reviews:
-                    url: https://api.github.com/search/issues
-                    parameters:
-                      q: "is:open is:pr review-requested:andriyor archived:false"
-                      per_page: "1"
-                    headers:
-                      Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
-                      Accept: application/vnd.github+json
-                      User-Agent: glance-dashboard
-                template: |
-                  {{ $n := len ((.Subrequest "notes").JSON.Array "") }}
-                  {{ $rv := (.Subrequest "reviews").JSON.Int "total_count" }}
-                  <div class="chips">
-                    <a href="https://github.com/notifications" class="{{ if gt $n 0 }}hot{{ end }}">🔔 {{ $n }} unread</a>
-                    {{ if gt $rv 0 }}<a href="https://github.com/pulls/review-requested" class="warn">{{ $rv }} to review</a>{{ end }}
-                  </div>
-                  {{ if ne .Response.StatusCode 200 }}
-                    <p class="sub err">GitHub search {{ .Response.Status }}{{ if .JSON.Exists "message" }}: {{ .JSON.String "message" }}{{ end }}</p>
-                  {{ else }}
-                  <p class="sub">My open PRs · {{ .JSON.Int "total_count" }}{{ if .JSON.Bool "incomplete_results" }} <span class="err">(GitHub search timed out, partial)</span>{{ end }}</p>
-                  {{ end }}
-                  <ul class="list prs">
-                  {{ range .JSON.Array "items" }}
-                    <li><a href="{{ .String "html_url" }}" target="_blank" rel="noopener"><span class="dot"></span>
-                      <span class="pr"><b>{{ .String "title" }}</b><small>{{ trimPrefix "https://api.github.com/repos/" (.String "repository_url") }}#{{ .Int "number" }}</small></span>
-                      <em {{ .String "updated_at" | parseTime "RFC3339" | toRelativeTime }}></em></a></li>
-                  {{ end }}
-                  </ul>
+                cache: 24h
+                template: <p class="muted" data-lazy>Loading…</p>
 
           # ---------- Pi ----------
           - type: split-column
@@ -344,3 +293,77 @@ pages:
                 <a href="https://x.com"><img src="/assets/icons/x-light.svg" class="inv">X</a>
                 <a href="https://github.com"><img src="/assets/icons/github-light.png" class="inv">GitHub</a>
               </div>
+
+  # Not linked anywhere (custom.css hides its nav entry): slow widgets live here so Home renders without
+  # waiting for them, and custom.js swaps each one into the Home card with the same css-class.
+  - name: Lazy
+    slug: lazy
+    columns:
+      - size: full
+        widgets:
+          - type: custom-api
+            title: GitHub
+            css-class: icon-github
+            title-url: https://github.com/pulls
+            cache: 2m # a failed or incomplete search answer is kept for this long
+            url: https://api.github.com/search/issues
+            parameters:
+              q: "is:open is:pr author:andriyor archived:false"
+              sort: updated
+              per_page: "4"
+            headers:
+              Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
+              Accept: application/vnd.github+json
+              User-Agent: glance-dashboard
+            subrequests:
+              notes:
+                url: https://api.github.com/notifications?per_page=50
+                headers:
+                  Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
+                  Accept: application/vnd.github+json
+                  User-Agent: glance-dashboard
+              reviews:
+                url: https://api.github.com/search/issues
+                parameters:
+                  q: "is:open is:pr review-requested:andriyor archived:false"
+                  per_page: "1"
+                headers:
+                  Authorization: Bearer ${HOMEPAGE_GITHUB_TOKEN}
+                  Accept: application/vnd.github+json
+                  User-Agent: glance-dashboard
+            template: |
+              {{ $n := len ((.Subrequest "notes").JSON.Array "") }}
+              {{ $rv := (.Subrequest "reviews").JSON.Int "total_count" }}
+              <div class="chips">
+                <a href="https://github.com/notifications" class="{{ if gt $n 0 }}hot{{ end }}">🔔 {{ $n }} unread</a>
+                {{ if gt $rv 0 }}<a href="https://github.com/pulls/review-requested" class="warn">{{ $rv }} to review</a>{{ end }}
+              </div>
+              {{ if ne .Response.StatusCode 200 }}
+                <p class="sub err">GitHub search {{ .Response.Status }}{{ if .JSON.Exists "message" }}: {{ .JSON.String "message" }}{{ end }}</p>
+              {{ else }}
+              <p class="sub">My open PRs · {{ .JSON.Int "total_count" }}{{ if .JSON.Bool "incomplete_results" }} <span class="err">(GitHub search timed out, partial)</span>{{ end }}</p>
+              {{ end }}
+              <ul class="list prs">
+              {{ range .JSON.Array "items" }}
+                <li><a href="{{ .String "html_url" }}" target="_blank" rel="noopener"><span class="dot"></span>
+                  <span class="pr"><b>{{ .String "title" }}</b><small>{{ trimPrefix "https://api.github.com/repos/" (.String "repository_url") }}#{{ .Int "number" }}</small></span>
+                  <em {{ .String "updated_at" | parseTime "RFC3339" | toRelativeTime }}></em></a></li>
+              {{ end }}
+              </ul>
+
+          - type: custom-api
+            title: Todoist
+            css-class: icon-todoist
+            title-url: https://app.todoist.com/app/today
+            cache: 5m
+            url: https://api.todoist.com/api/v1/tasks/filter?query=today%20%7C%20overdue
+            headers:
+              Authorization: Bearer ${HOMEPAGE_TODOIST_TOKEN}
+            template: |
+              {{ $t := .JSON.Array "results" }}
+              {{ if eq (len $t) 0 }}<p class="muted">Nothing due today</p>{{ end }}
+              <ul class="list">
+              {{ range $t }}
+                <li><span>{{ .String "content" }}</span><em>{{ .String "due.date" }}</em></li>
+              {{ end }}
+              </ul>

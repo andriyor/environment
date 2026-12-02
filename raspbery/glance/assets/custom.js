@@ -75,10 +75,29 @@
       tick();
     } catch {}
   }
-  setInterval(refresh, 20000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  // Lazy cards: slow widgets sit on the hidden `lazy` page; Home shows a placeholder card with the same css-class.
+  // Fetched after Home appears and again on each refresh, so a cold GitHub search never holds up the page.
+  const LAZY = [".icon-github", ".icon-todoist"];
+  let lazyBusy = false;
+  async function loadLazy() {
+    if (lazyBusy || !document.querySelector(LAZY.map((s) => `${s} .widget-content`).join(","))) return;
+    lazyBusy = true;
+    try {
+      const html = await (await fetch("/api/pages/lazy/content/", { cache: "no-store" })).text();
+      const fresh = new DOMParser().parseFromString(html, "text/html");
+      for (const sel of LAZY) {
+        const cur = document.querySelector(`${sel} .widget-content`);
+        const next = fresh.querySelector(`${sel} .widget-content`);
+        if (cur && next && cur.innerHTML !== next.innerHTML) cur.innerHTML = next.innerHTML;
+      }
+    } catch {}
+    lazyBusy = false;
+  }
 
-  const ready = () => { tick(); applyBlur(); };
+  setInterval(() => { refresh(); loadLazy(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); loadLazy(); } });
+
+  const ready = () => { tick(); applyBlur(); if (document.querySelector("[data-lazy]")) loadLazy(); };
   new MutationObserver(() => { if (document.querySelector("[data-clock]")) ready(); }).observe(document.documentElement, { childList: true, subtree: true });
   ready();
 })();
