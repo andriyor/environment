@@ -161,7 +161,7 @@ cask "obsidian" # personal notes, journaling, knowledge bases, and project manag
 
 # media
 cask "obs"
-cask "eagle" # organize photos
+cask "eagle" # organize photos · consider removing: rarely used
 cask "vlc"
 
 # audio
