@@ -27,37 +27,37 @@ tap "stanmarek/tap"
 # languages
 brew "fnm" # Node.js version manager (installs prebuild binary)
 brew "nvm" # for work
-brew "bun" # JS runtime + test runner, used by side repos
-brew "deno" # JS/TS runtime, used by side repos
-brew "go"
+brew "bun" # JS runtime + test runner, used by side repos · consider removing: rarely used
+brew "deno" # JS/TS runtime, used by side repos · consider removing: rarely used
+brew "go" # consider removing: rarely used
 brew "maven" # for work
-brew "pyenv" # Python version management
+brew "pyenv" # Python version management · consider removing: rarely used
 
 # git
 brew "git" # fresh and faster than default installed
 brew "gh" # github cli
-brew "difftastic" # a structural diff that understands syntax
-brew "git-quick-stats" # access various statistics in git repository
-brew "lazygit" # terminal UI for git
-cask "sublime-merge"
+brew "difftastic" # a structural diff that understands syntax · consider removing: rarely used
+brew "git-quick-stats" # access various statistics in git repository · consider removing: rarely used
+brew "lazygit" # terminal UI for git · consider removing: rarely used
+cask "sublime-merge" # consider removing: rarely used
 
 # editors
-brew "neovim"
+brew "neovim" # consider removing: rarely used
 # brew "neovide" # Neovim GPU Client (smooth, animation) (miss app in application folder)
-brew "micro" # editor
+brew "micro" # editor · consider removing: rarely used
 cask "sublime-text"
 cask "visual-studio-code"
 cask "zed"
-cask "zed@preview"
+cask "zed@preview" # consider removing: rarely used
 
 # dev tools
 cask "claude-code@latest" # tracks latest release; plain `claude-code` lags
-cask "codex"
+cask "codex" # consider removing: rarely used
 # cask "orbstack" # docker client
 cask "session-manager-plugin" # aws
 cask "bruno" # local first API testing
-cask "postman"
-brew "scrcpy" # display and control your Android device
+cask "postman" # consider removing: rarely used
+brew "scrcpy" # display and control your Android device · consider removing: rarely used
 cask "wkhtmltopdf" # for work
 
 # databases and services
@@ -65,17 +65,17 @@ brew "redis"
 brew "sqlite"
 brew "postgresql@14"
 brew "nginx", restart_service: true
-cask "another-redis-desktop-manager"
+cask "another-redis-desktop-manager" # consider removing: rarely used
 cask "dbeaver-community" # cross-platform database tool
-cask "tableplus" # database management
+cask "tableplus" # database management · consider removing: rarely used
 cask "db-browser-for-sqlite"
 
 # ------------------------------------------------------------------------------
 # Terminal
 # ------------------------------------------------------------------------------
 # emulators
-cask "iterm2" # main terminal (supports nerd fonts unlike default mac terminal)
-cask "ghostty" # fast but i need search
+cask "iterm2" # main terminal (supports nerd fonts unlike default mac terminal) · consider removing: rarely used
+cask "ghostty" # fast but i need search · consider removing: rarely used
 
 # shell
 brew "sheldon" # shell plugin manager
@@ -84,20 +84,20 @@ brew "zoxide" # a smarter cd command
 brew "stow" # symlink farm manager
 
 # cli tools
-brew "cmake" # build system (needed to build Zed from source)
-brew "coreutils"
+brew "cmake" # build system (needed to build Zed from source) · consider removing: rarely used
+brew "coreutils" # consider removing: rarely used
 brew "curl"
 brew "rsync" # file copying tool for both remote and local files
 brew "fzf" # fuzzy finder (use **<TAB> for completion)
-brew "television" # fuzzy finder for the terminal
+brew "television" # fuzzy finder for the terminal · consider removing: rarely used
 brew "fd" # fd is a program to find entries in your filesystem
 brew "ripgrep" # searches for text inside files across directories
 brew "bat" # cat alternative
 brew "eza" # ls alternative
 brew "jq" # command-line JSON processor
 brew "tokei" # show the number of files, total lines within those files and code, comments
-brew "fastfetch" # neofetch like system information tool
-brew "stanmarek/tap/ghost-complete"
+brew "fastfetch" # neofetch like system information tool · consider removing: rarely used
+brew "stanmarek/tap/ghost-complete" # consider removing: rarely used
 brew "yt-dlp" # command-line audio/video downloader
 
 # fonts
@@ -114,7 +114,7 @@ cask "font-cascadia-code"
 # ------------------------------------------------------------------------------
 # menu bar and windows
 cask "swiftbar" # custom menu bar programs
-cask "bartender" # Hides menu bar icons
+cask "thaw" # Hides menu bar icons (Ice fork)
 cask "stats" # system monitor in your menu bar
 cask "rectangle" # Move and resize windows in macOS using keyboard shortcuts or snap areas
 cask "contexts" # better Command-Tab
@@ -129,13 +129,13 @@ brew "mas" # Mac App Store command line interface; needs Spotlight indexing (mdu
 cask "hammerspoon" # automation of macOS (required by rcmd)
 cask "little-snitch" # network monitoring
 cask "processspy" # aggregate memory usages by process
-cask "pearcleaner" # app cleaner
+cask "pearcleaner" # app cleaner · consider removing: rarely used
 
 # productivity
 cask "espanso" # text expander
 cask "lookaway" # break time reminder app
-cask "timing" # automatic time and productivity tracking app
-cask "pika" # colour picker
+cask "timing" # automatic time and productivity tracking app · consider removing: rarely used
+cask "pika" # colour picker · consider removing: rarely used
 cask "cleanshot" # screenshot tool with self-timer and ocr
 
 # ------------------------------------------------------------------------------
@@ -156,7 +156,7 @@ cask "zoom"
 
 # files and notes
 cask "commander-one" # file manager with dual-pane interface
-cask "insync" # Google Drive, OneDrive, and Dropbox sync
+cask "insync" # Google Drive, OneDrive, and Dropbox sync · consider removing: rarely used
 cask "obsidian" # personal notes, journaling, knowledge bases, and project management,
 
 # media
@@ -167,10 +167,10 @@ cask "vlc"
 # audio
 cask "spotify"
 cask "crmne/tap/spotifast" # native Spotify client; needs `brew trust --cask crmne/tap/spotifast`
-cask "loopback" # Cable-free audio routing
+cask "loopback" # Cable-free audio routing · consider removing: rarely used
 cask "soundsource" # sound control per app
-cask "audio-hijack" # recording
-brew "cava" # cross-platform audio visualizer
+cask "audio-hijack" # recording · consider removing: rarely used
+brew "cava" # cross-platform audio visualizer · consider removing: rarely used
 
 # misc
 # cask "raspberry-pi-imager"
@@ -244,7 +244,7 @@ mas "Home Assistant", id: 1099568401
 mas "rcmd", id: 1596283165 # Switch apps instantly using the ⌘ Right Command key
 mas "Velja", id: 1607635845 # browser picker
 mas "DaisyDisk", id: 411643860
-mas "Dato", id: 1470584107 # time zone travel
+mas "Dato", id: 1470584107 # time zone travel · consider removing: rarely used
 # mas "Xcode", id: 497799835 slow down instal
-mas "Cascadea", id: 1432182561 # CSS userstyles for Safari
-mas "Amphetamine", id: 937984704 # enable mac to stay awake on battery with the lid closed while an external display is connected
+mas "Cascadea", id: 1432182561 # CSS userstyles for Safari · consider removing: rarely used
+mas "Amphetamine", id: 937984704 # enable mac to stay awake on battery with the lid closed while an external display is connected · consider removing: rarely used
