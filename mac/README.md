@@ -70,6 +70,14 @@ darwin-rebuild switch --flake ~/.config/nix-darwin#mbp --impure'
 
 why: https://airtable.com/shrbhfzUtnDA2B6Al/tblJj2orYPqJeVg80
 
+### Commander One and rcmd
+
+Commander One hotkeys don't tell left ⌘ from right ⌘, and they catch the key before rcmd, so ⌘ + a bound letter breaks rcmd while Commander One is in front.
+
+- rcmd: Commander One must not be in rcmd's ignored apps
+- Commander One: removed ⌘E (Eject) and ⌘R (Reload) from its hotkeys. Still bound: ⌘A, D, F, I, K, L, N, T, Y
+- To free another letter, remove it in Commander One's Hotkeys settings, or switch rcmd's Trigger to a key Commander One doesn't use (not right ⌥, rcmd uses it for tab search)
+
 ## Terminal
 
 [iTerm2 - macOS Terminal Replacement](https://iterm2.com/)
