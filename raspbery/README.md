@@ -8,6 +8,8 @@
 
 [Archivegram: keep up with friends' Instagram stories](https://github.com/andriyor/archivegram)
 
+[Music guesser: local multiplayer Spotify guessing game on the Pi's speakers](https://github.com/andriyor/rp-spotify)
+
 [Track channel messages based on keywords and receive notification from bot](https://github.com/andriyor/tele-track)
 
 ## Third party
@@ -433,6 +435,30 @@ Update after pushing to `master`: `git -C archivegram/src pull && docker compose
 
 Run only one instance per Instagram account: two would download with the same session and double
 the requests Instagram sees.
+
+# Music guesser
+
+[andriyor/rp-spotify](https://github.com/andriyor/rp-spotify) (private) on http://192.168.1.65:8765,
+in `stacks/apps.yml`: a local multiplayer guessing game. Players join from their phones, and songs
+play on the Pi through raspotify (see "Raspotify" below) via the Spotify Web API. The repo is
+private, so it is built from a clone in `rp-spotify/src` rather than a git URL. `rp-spotify/` is
+gitignored.
+
+One-time setup, from this folder on the Pi. Create an app at https://developer.spotify.com/dashboard
+(Web API, owner needs Premium) with redirect URI `http://127.0.0.1:8765/api/callback`:
+
+```bash
+install -d -m 700 rp-spotify rp-spotify/data
+git clone https://github.com/andriyor/rp-spotify.git rp-spotify/src
+printf 'SPOTIPY_CLIENT_ID=<id>\nSPOTIPY_CLIENT_SECRET=<secret>\n' > rp-spotify/.env && chmod 600 rp-spotify/.env
+docker compose up -d --build rp-spotify
+```
+
+Then log in once: `ssh -L 8765:localhost:8765 rp` from a laptop, open http://127.0.0.1:8765 there and
+press "Log in with Spotify". The token lands in `rp-spotify/data` and refreshes itself.
+
+Update after pushing to `main`: `git -C rp-spotify/src pull && docker compose up -d --build rp-spotify`.
+Game state is in memory, so an update ends the current game.
 
 # Raspotify
 

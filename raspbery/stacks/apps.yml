@@ -99,3 +99,21 @@ services:
     ports:
       - "8088:8000"
     restart: unless-stopped
+
+  # Music guesser: local multiplayer Spotify guessing game, songs play on raspotify (librespot).
+  # Built from andriyor/rp-spotify (private, so from a local clone in ./rp-spotify/src; see README
+  # "Music guesser"). ./rp-spotify/.env holds the Spotify app credentials; the login token is in ./rp-spotify/data.
+  rp-spotify:
+    container_name: rp-spotify
+    build: ./rp-spotify/src
+    labels:
+      - "wud.watch=false"
+    env_file: ./rp-spotify/.env
+    environment:
+      # Spotify only allows plain-http redirects to loopback: log in over `ssh -L 8765:localhost:8765`
+      - SPOTIPY_REDIRECT_URI=http://127.0.0.1:8765/api/callback
+    volumes:
+      - ./rp-spotify/data:/data
+    ports:
+      - "8765:8000"
+    restart: unless-stopped
