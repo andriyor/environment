@@ -101,11 +101,12 @@ services:
     restart: unless-stopped
 
   # Music guesser: local multiplayer Spotify guessing game, songs play on raspotify (librespot).
-  # Built from andriyor/rp-spotify (private, so from a local clone in ./rp-spotify/src; see README
-  # "Music guesser"). ./rp-spotify/.env holds the Spotify app credentials; the login token is in ./rp-spotify/data.
+  # Built from andriyor/rp-spotify; setup in README "Music guesser".
+  # ./rp-spotify/.env holds the Spotify app credentials; the login token is in ./rp-spotify/data.
   rp-spotify:
     container_name: rp-spotify
-    build: ./rp-spotify/src
+    build:
+      context: https://github.com/andriyor/rp-spotify.git#main
     labels:
       - "wud.watch=false"
     env_file: ./rp-spotify/.env

@@ -52,7 +52,7 @@ firefly/
 runway-budget/
 # archivegram: private repo clone, Instagram session, SQLite and media; setup in README "Archivegram"
 archivegram/
-# rp-spotify: private repo clone, Spotify app credentials and login token; setup in README "Music guesser"
+# rp-spotify: Spotify app credentials and login token; setup in README "Music guesser"
 rp-spotify/
 
 # homepage: logs; config yaml is tracked (secrets come from .env)
