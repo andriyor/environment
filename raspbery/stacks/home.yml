@@ -33,6 +33,28 @@ services:
     network_mode: host
     restart: unless-stopped
 
+  # Sendspin player for Music Assistant on the Pi's IQaudIO DAC ("Pi speaker").
+  # Dials Music Assistant on this host (no mDNS). Music Assistant 2.10 has no way to pair a Sendspin player yet,
+  # so it plays unpaired: any Sendspin server on the LAN could play here, like raspotify for Spotify.
+  # Releases the DAC between streams so raspotify can still play on it.
+  sendspin:
+    container_name: sendspin
+    image: ghcr.io/music-assistant/local-audio-addon:0.3.3
+    labels:
+      - "wud.link.changelog=https://github.com/music-assistant/local-audio-addon/releases/tag/v$${original}"
+    network_mode: host # Music Assistant connects back in on :8928
+    devices:
+      - /dev/snd:/dev/snd
+    volumes:
+      - ./sendspin:/data # player keypair and pairing state
+    environment:
+      - SENDSPIN_NAME=Pi speaker
+      - SENDSPIN_OUTPUT=hw:CARD=IQaudIODAC,DEV=0
+      - SENDSPIN_SERVER=127.0.0.1:8927
+      - SENDSPIN_RELEASE_DEVICE=true
+      - SENDSPIN_ALLOW_UNPAIRED=true
+    restart: unless-stopped
+
   # Time-series DB for Home Assistant long-term history
   influxdb:
     image: influxdb:2.10.1
