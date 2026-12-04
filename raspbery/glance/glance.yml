@@ -276,7 +276,7 @@ pages:
                 <a href="http://raspberrypi.local:3002"><img src="/assets/icons/karakeep.png">Karakeep</a>
                 <a href="http://raspberrypi.local"><img src="/assets/icons/adguard-home.png">AdGuard Home</a>
                 <a href="http://raspberrypi.local:9090"><img src="/assets/icons/filebrowser.png">Filebrowser</a>
-                <a href="http://raspberrypi.local:8095"><img src="/assets/icons/qbittorrent.png">qBittorrent</a>
+                <a href="http://raspberrypi.local:8094"><img src="/assets/icons/qbittorrent.png">qBittorrent</a>
                 <a href="http://raspberrypi.local:7878"><img src="/assets/icons/radarr.png">Radarr</a>
                 <a href="http://raspberrypi.local:8084">Shelfmark</a>
                 <a href="http://raspberrypi.local:8088">Archivegram</a>

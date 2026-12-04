@@ -10,7 +10,7 @@
         - href: http://raspberrypi.local:9090
           icon: /icons/filebrowser.png
     - qBittorrent:
-        - href: http://raspberrypi.local:8095
+        - href: http://raspberrypi.local:8094
           icon: /icons/qbittorrent.png
     - Radarr:
         - href: http://raspberrypi.local:7878

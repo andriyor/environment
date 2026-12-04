@@ -17,7 +17,7 @@ services:
       - /mnt/storage:/data
       - /mnt/nas_data:/ndata
     ports:
-      - 8095:8080
+      - 8094:8080 # 8095 is Music Assistant (host network)
       - 6881:6881
       - 6881:6881/udp
     restart: unless-stopped

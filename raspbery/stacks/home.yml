@@ -18,6 +18,21 @@ services:
     network_mode: host
     privileged: true
 
+  # Music Assistant: music library and player hub (Spotify, Jellyfin, AirPlay, Chromecast, Sonos...).
+  # Host network is required for player discovery and streaming. Web UI on :8095, streams on :8097.
+  music-assistant:
+    container_name: music-assistant
+    image: ghcr.io/music-assistant/server:2.10.15
+    labels:
+      - "wud.link.changelog=https://github.com/music-assistant/server/releases/tag/$${original}"
+    volumes:
+      - ./music-assistant:/data
+      - /mnt/storage:/media:ro # local music for the Filesystem provider
+    environment:
+      - LOG_LEVEL=info
+    network_mode: host
+    restart: unless-stopped
+
   # Time-series DB for Home Assistant long-term history
   influxdb:
     image: influxdb:2.10.1
