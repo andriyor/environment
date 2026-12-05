@@ -111,8 +111,8 @@ services:
       - "wud.watch=false"
     env_file: ./spotify-guess/.env
     environment:
-      # Spotify only allows plain-http redirects to loopback: log in over `ssh -L 8765:localhost:8765`
-      - SPOTIPY_REDIRECT_URI=http://127.0.0.1:8765/api/callback
+      # Served at https://spotify.oreh.uk (Cloudflare tunnel → localhost:8765); hosts log in with Spotify there.
+      - SPOTIPY_REDIRECT_URI=https://spotify.oreh.uk/api/callback
     volumes:
       - ./spotify-guess/data:/data
     ports:

@@ -438,25 +438,27 @@ the requests Instagram sees.
 
 # spotify-guess
 
-[andriyor/spotify-guess](https://github.com/andriyor/spotify-guess) on http://192.168.1.65:8765,
-in `stacks/apps.yml`: a local multiplayer guessing game. Players join from their phones, and songs
-play on the Pi through raspotify (see "Raspotify" below) via the Spotify Web API. `spotify-guess/`
-(credentials and token) is gitignored.
+[andriyor/spotify-guess](https://github.com/andriyor/spotify-guess) at https://spotify.oreh.uk (Cloudflare
+tunnel → http://localhost:8765; also http://192.168.1.65:8765 on the network), in `stacks/apps.yml`: a guessing
+game whose hosts log in with Spotify and share a room link, plus a Now playing view with lyrics. Players join from
+any phone or computer without Spotify, and songs play on the host's speakers, such as the Pi through raspotify (see
+"Raspotify" below). `spotify-guess/` (credentials, host tokens, sessions and cache) is gitignored.
 
 One-time setup, from this folder on the Pi. Create an app at https://developer.spotify.com/dashboard
-(Web API, owner needs Premium) with redirect URI `http://127.0.0.1:8765/api/callback`:
+(Web API, owner needs Premium) with redirect URI `https://spotify.oreh.uk/api/callback`, and add every host's
+account under User Management (only those can log in):
 
 ```bash
 install -d -m 700 spotify-guess spotify-guess/data
-printf 'SPOTIPY_CLIENT_ID=<id>\nSPOTIPY_CLIENT_SECRET=<secret>\n' > spotify-guess/.env && chmod 600 spotify-guess/.env
+printf 'SPOTIPY_CLIENT_ID=<id>\nSPOTIPY_CLIENT_SECRET=<secret>\nGENIUS_TOKEN=<optional>\n' > spotify-guess/.env && chmod 600 spotify-guess/.env
 docker compose up -d --build spotify-guess
 ```
 
-Then log in once: `ssh -L 8765:localhost:8765 rp` from a laptop, open http://127.0.0.1:8765 there and
-press "Log in with Spotify". The token lands in `spotify-guess/data` and refreshes itself.
+Then each host opens https://spotify.oreh.uk and presses "Log in with Spotify". Their token lands in
+`spotify-guess/data/tokens` and refreshes itself.
 
 Update after pushing to `main`: `docker compose up -d --build spotify-guess`.
-Game state is in memory, so an update ends the current game.
+Rooms are in memory, so an update ends every room; hosts stay logged in.
 
 # Raspotify
 

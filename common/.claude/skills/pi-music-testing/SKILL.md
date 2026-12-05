@@ -50,7 +50,7 @@ Logs: `docker logs --since 60s music-assistant 2>&1 | sed -E "s/\x1b\[[0-9;]*m//
 ## Driving Spotify
 
 Copy the scripts into `spotify-guess`, which has `spotipy` and a Spotify login cached at
-`/data/.spotify_token`:
+`/data/.spotify_token` (the app's own host logins are in `/data/tokens/<spotify id>.json`):
 
 ```bash
 docker cp spctl.py spotify-guess:/tmp/ && docker exec spotify-guess python /tmp/spctl.py devices
