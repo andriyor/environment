@@ -33,6 +33,7 @@ services:
       - PGID=1000
       - TZ=Etc/UTC
       - DOTNET_GCConserveMemory=9 # compact the heap harder to save RAM on the Pi
+      - DOTNET_SYSTEM_NET_DISABLEIPV6=1 # indexers refuse IPv6 from here; .NET would not fall back to IPv4
     volumes:
       - ./prowlarr-config:/config
     ports:
@@ -111,6 +112,7 @@ services:
       - UMASK=002
       - TZ=Etc/UTC
       - DOTNET_GCConserveMemory=9 # compact the heap harder to save RAM on the Pi
+      - DOTNET_SYSTEM_NET_DISABLEIPV6=1 # stashdb/servarr refuse IPv6 from here; .NET would not fall back to IPv4
     volumes:
       - ./whisparr-config:/config
       - /mnt/storage:/data
