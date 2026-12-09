@@ -2,7 +2,7 @@
 services:
   # Network-wide DNS server with ad/tracker blocking
   adguardhome:
-    image: adguard/adguardhome:v0.107.79
+    image: adguard/adguardhome:v1.0.0
     labels:
       - "wud.link.changelog=https://github.com/AdguardTeam/AdGuardHome/releases"
     container_name: adguardhome
