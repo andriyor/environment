@@ -22,7 +22,7 @@ services:
       - "8000:80"
     volumes:
       - ./app:/app/app:rw,cached # live reload
-      - ./airtable/database.db:/app/database.db
+      - ./airtable/database.db:/app/backend/database.db
     environment:
       - AIRTABLE_API=${AIRTABLE_API}
     restart: unless-stopped
