@@ -95,6 +95,7 @@ brew "ripgrep" # searches for text inside files across directories
 brew "bat" # cat alternative
 brew "eza" # ls alternative
 brew "jq" # command-line JSON processor
+brew "terminal-notifier" # macOS notifications from the shell; used by ~/.claude/hooks/desktop-notify.sh
 brew "tokei" # show the number of files, total lines within those files and code, comments
 brew "fastfetch" # neofetch like system information tool · consider removing: rarely used
 brew "stanmarek/tap/ghost-complete" # consider removing: rarely used
