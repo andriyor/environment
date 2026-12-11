@@ -10,6 +10,19 @@ stow mac
 brew bundle install
 ```
 
+## Claude Code notifications
+
+`stow mac` links `~/.claude/hooks/desktop-notify.sh`: a macOS notification (Glass sound, Claude logo via `terminal-notifier`) when Claude needs input or finishes a reply. It stays quiet when the terminal app is frontmost, and in iTerm2, Ghostty and kitty, which notify natively.
+
+`~/.claude/settings.json` is not tracked (tools rewrite it), so register the hook once per machine:
+
+```shell
+f=~/.claude/settings.json; [ -f "$f" ] || echo '{}' > "$f"
+jq '.hooks.Notification += [{"hooks":[{"type":"command","command":"~/.claude/hooks/desktop-notify.sh","timeout":5}]}]
+  | .hooks.Stop += [{"hooks":[{"type":"command","command":"~/.claude/hooks/desktop-notify.sh","timeout":5}]}]' \
+  "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+```
+
 ## List installed vscode extensions
 
 https://github.com/antfu/vscode-settings
