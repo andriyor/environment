@@ -1,7 +1,7 @@
 #!/bin/sh
 # macOS desktop notification for Claude Code in terminals that "auto" doesn't cover (Zed, VS Code, JetBrains...).
-# iTerm2, Ghostty and kitty already notify via preferredNotifChannel=auto, so skip them to avoid duplicates.
-case "${TERM_PROGRAM-}" in iTerm.app|ghostty) exit 0 ;; esac
+# iTerm2, Ghostty and kitty already notify via preferredNotifChannel=auto, so skip them to avoid duplicates. Rex is skipped at the user's request.
+case "${TERM_PROGRAM-}" in iTerm.app|ghostty|rex) exit 0 ;; esac
 [ -n "${KITTY_WINDOW_ID-}" ] && exit 0
 
 input=$(cat)

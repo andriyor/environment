@@ -66,3 +66,5 @@ esac
 # !! Contents within this block are managed by 'ghost-complete install' !!
 # source '/Users/aoriekhov/.config/ghost-complete/shell/ghost-complete.zsh'
 # <<< ghost-complete shell integration <<<
+
+export PATH=$PATH:/Users/aoriekhov/.spicetify

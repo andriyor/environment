@@ -36,7 +36,9 @@
   },
   "agent": {
     "dock": "right",
-    "terminal_init_command": "claude" // Terminal Threads run the installed Claude Code CLI
+    "terminal_init_command": "claude", // Terminal Threads run the installed Claude Code CLI
+    "notify_when_agent_waiting": "always",
+    "play_sound_when_agent_done": "always"
   },
   "agent_servers": {
     "claude-acp": {
