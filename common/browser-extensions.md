@@ -191,6 +191,13 @@ github icons
 
 https://chromewebstore.google.com/detail/material-icons-for-github/bggfcpfjbdkhfhfmkjpbhnkhnpjjeomc
 
+
+Sneetches (star counts next to GitHub repo links, e.g. on awesome lists)
+
+https://chromewebstore.google.com/detail/aajggmpgcfaphcealgonipamhklheikm
+
+https://addons.mozilla.org/en-US/firefox/addon/sneetches-for-github/
+
 ## time tracking
 
 https://chrome.google.com/webstore/detail/toggl-track-productivity/oejgccbfbmkkpaidnkphaiaecficdnfn
