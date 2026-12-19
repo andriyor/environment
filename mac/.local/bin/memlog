@@ -1,0 +1,42 @@
+#!/bin/zsh
+# Track how macOS degrades with uptime: swap, compressor, memory pressure, responsiveness.
+#   memlog [interval_s]   append a CSV row every interval (default 300) to ~/memlog.csv
+#   memlog bench          one-off responsiveness test, also appended to ~/memlog-bench.csv
+#   memlog top            current biggest memory users (incl. compressed/swapped)
+set -euo pipefail
+LOG=${MEMLOG_DIR:-$HOME}/memlog.csv
+BENCH=${MEMLOG_DIR:-$HOME}/memlog-bench.csv
+
+uptime_h() { local boot=$(sysctl -n kern.boottime | sed -E 's/^\{ sec = ([0-9]+).*/\1/'); echo $(( ($(date +%s) - boot) / 3600 )); }
+
+sample() {
+  local page=$(sysctl -n hw.pagesize) vm=$(vm_stat)
+  local swap=$(sysctl -n vm.swapusage | sed -E 's/.*used = ([0-9.]+)M.*/\1/')
+  local cmp=$(awk -v p=$page '/occupied by compressor/ {gsub("\\.","",$NF); print int($NF*p/1048576)}' <<<$vm)
+  local pageouts=$(awk '/^Pageouts/ {gsub("\\.","",$NF); print $NF}' <<<$vm)
+  local freepct=$(memory_pressure | awk '/free percentage/ {gsub("%","",$NF); print $NF}')
+  local load=$(sysctl -n vm.loadavg | awk '{print $2}')
+  local top1=$(top -l 1 -o mem -n 1 -stats command,mem | tail -1 | tr -s ' ' | tr ',' ' ')
+  echo "$(date '+%F %T'),$(uptime_h),${swap%.*},$cmp,$pageouts,$freepct,$load,$top1"
+}
+
+bench() {
+  # spawn latency: 100 fork+exec of /usr/bin/true
+  local t0=$(perl -MTime::HiRes=time -e 'print time')
+  repeat 100 /usr/bin/true
+  local spawn=$(perl -MTime::HiRes=time -e "printf '%.0f', (time-$t0)*1e4")  # s/100 execs -> us per exec
+  # allocate + touch 2 GB: slow when the system must compress/swap to make room
+  local alloc=$(perl -MTime::HiRes=time -e '$t=time; $s="x" x (2*1024**3); printf "%.0f", (time-$t)*1000')
+  echo "$(date '+%F %T'),$(uptime_h),$spawn,$alloc,$(sysctl -n vm.swapusage | sed -E 's/.*used = ([0-9.]+)M.*/\1/')"
+}
+
+case ${1:-300} in
+  bench)
+    [[ -f $BENCH ]] || echo "time,uptime_h,spawn_us_per_exec,alloc2g_ms,swap_mb" > $BENCH
+    bench | tee -a $BENCH ;;
+  top) top -l 1 -o mem -n 15 -stats pid,command,mem,cmprs | tail -16 ;;
+  <->)
+    [[ -f $LOG ]] || echo "time,uptime_h,swap_mb,compressor_mb,pageouts,free_pct,load5,top_proc" > $LOG
+    while true; do sample | tee -a $LOG; sleep $1; done ;;
+  *) sed -n '2,5p' $0; exit 1 ;;
+esac

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Linux twin of mac/.local/bin/memlog: same commands, same CSV columns, so results compare across machines.
+#   memlog [interval_s]   append a CSV row every interval (default 300) to ~/memlog.csv
+#   memlog bench          one-off responsiveness test, also appended to ~/memlog-bench.csv
+#   memlog top            current biggest memory users
+set -euo pipefail
+LOG=${MEMLOG_DIR:-$HOME}/memlog.csv
+BENCH=${MEMLOG_DIR:-$HOME}/memlog-bench.csv
+
+uptime_h() { awk '{print int($1/3600)}' /proc/uptime; }
+swap_mb() { awk '/^SwapTotal/ {t=$2} /^SwapFree/ {f=$2} END {print int((t-f)/1024)}' /proc/meminfo; }
+
+sample() {
+  # compressed memory = zram RAM in use (3rd field of mm_stat); zswap stats need root, so not counted
+  local cmp=$(cat /sys/block/zram*/mm_stat 2>/dev/null | awk '{s+=$3} END {print int(s/1048576)}')
+  local pageouts=$(awk '/^pswpout/ {print $2}' /proc/vmstat)
+  local freepct=$(awk '/^MemTotal/ {t=$2} /^MemAvailable/ {a=$2} END {print int(a*100/t)}' /proc/meminfo)
+  local load=$(awk '{print $2}' /proc/loadavg)
+  local top1=$(ps -eo comm=,rss= --sort=-rss | head -1 | awk '{printf "%s %dM", $1, $2/1024}' | tr ',' ' ')
+  echo "$(date '+%F %T'),$(uptime_h),$(swap_mb),${cmp:-0},$pageouts,$freepct,$load,$top1"
+}
+
+bench() {
+  # spawn latency: 100 fork+exec of true
+  local t0=$(date +%s%N)
+  for _ in {1..100}; do /bin/true; done
+  local spawn=$(( ($(date +%s%N) - t0) / 100000 ))  # ns over 100 execs -> us per exec
+  # allocate + touch 2 GB: slow when the system must compress/swap to make room
+  local alloc=$(perl -MTime::HiRes=time -e '$t=time; $s="x" x (2*1024**3); printf "%.0f", (time-$t)*1000')
+  echo "$(date '+%F %T'),$(uptime_h),$spawn,$alloc,$(swap_mb)"
+}
+
+case ${1:-300} in
+  bench)
+    [[ -f $BENCH ]] || echo "time,uptime_h,spawn_us_per_exec,alloc2g_ms,swap_mb" > "$BENCH"
+    bench | tee -a "$BENCH" ;;
+  top) ps -eo pid,comm,rss --sort=-rss | head -16 | awk 'NR==1 {print "PID COMMAND MEM"; next} {printf "%s %s %dM\n", $1, $2, $3/1024}' | column -t ;;
+  *[!0-9]*) sed -n '2,6p' "$0"; exit 1 ;;
+  *)
+    [[ -f $LOG ]] || echo "time,uptime_h,swap_mb,compressor_mb,pageouts,free_pct,load5,top_proc" > "$LOG"
+    while true; do sample | tee -a "$LOG"; sleep "$1"; done ;;
+esac
