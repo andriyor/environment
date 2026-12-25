@@ -47,7 +47,7 @@ curl -fsSL https://get.pnpm.io/install.sh | sh -
 yay -S pyenv
 
 # terminal
-yay -S tilix
+yay -S kitty
 yay -S sheldon
 yay -S zoxide
 yay -S starship

@@ -85,9 +85,7 @@ yay breeze-gtk
 
 ## Terminal
 
-[tilix: A tiling terminal emulator for Linux using GTK+ 3](https://github.com/gnunn1/tilix)
-
-why: https://airtable.com/shr69UHzvjEf3SOOZ
+[kitty: Fast, feature-rich, cross-platform, GPU based terminal](https://github.com/kovidgoyal/kitty)
 
 ## System monitor
 
