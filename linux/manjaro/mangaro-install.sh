@@ -70,6 +70,14 @@ yay -S logiops
 flatpak install flathub md.obsidian.Obsidian
 yay -S insync # aur is single source
 
+# kde
+# right Cmd + letter opens an app, https://github.com/andriyor/rcmd-kde
+# run from a Plasma session; afterwards add the "rcmd" widget to the panel
+yay -S keyd
+yay -S python-gobject
+[ -d ~/git/personal/rcmd-kde ] || git clone https://github.com/andriyor/rcmd-kde.git ~/git/personal/rcmd-kde
+~/git/personal/rcmd-kde/install.sh # sets up and starts keyd, asks for sudo
+
 # gnome
 yay -S gnome
 yay -S gnome-browser-connector
