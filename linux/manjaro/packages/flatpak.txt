@@ -1,4 +1,5 @@
 Zen
+JADX
 Tauon
 TIDAL Hi-Fi
 Extension Manager
@@ -8,6 +9,8 @@ Sayonara
 Spotify
 Sublime Merge
 Visual Studio Code
+Riff
+Zed
 Amberol
 DBeaver Community
 Warehouse
