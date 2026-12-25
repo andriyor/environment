@@ -119,6 +119,7 @@ cask "thaw" # Hides menu bar icons (Ice fork)
 cask "stats" # system monitor in your menu bar
 cask "rectangle" # Move and resize windows in macOS using keyboard shortcuts or snap areas
 cask "contexts" # better Command-Tab
+cask "rcmd" # Switch apps instantly using the ⌘ Right Command key
 
 # input and display
 cask "karabiner-elements" # keyboard customizer for tilda in EU magic keyboard
@@ -242,7 +243,6 @@ vscode "pomdtr.excalidraw-editor"
 # App Store applications
 # ------------------------------------------------------------------------------
 mas "Home Assistant", id: 1099568401
-mas "rcmd", id: 1596283165 # Switch apps instantly using the ⌘ Right Command key
 mas "Velja", id: 1607635845 # browser picker
 mas "DaisyDisk", id: 411643860
 mas "Dato", id: 1470584107 # time zone travel · consider removing: rarely used
