@@ -58,7 +58,7 @@ export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
 eval "$(zoxide init zsh)"
 
 # pnpm
-export PNPM_HOME='/Users/aoriekhov/Library/pnpm'
+[[ $OSTYPE == darwin* ]] && export PNPM_HOME='/Users/aoriekhov/Library/pnpm'
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
