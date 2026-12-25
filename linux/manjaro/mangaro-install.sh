@@ -52,6 +52,7 @@ yay -S sheldon
 yay -S zoxide
 yay -S starship
 yay -S micro
+yay -S wl-clipboard # lets Claude Code paste images on Wayland
 yay -S bat
 yay -S exa
 yay -S git-delta
