@@ -1,3 +1,4 @@
+if [[ $OSTYPE == darwin* ]]; then # ghost-complete is only installed on macOS
 # >>> ghost-complete initialize >>>
 # !! Contents within this block are managed by 'ghost-complete install' !!
 if [[ -f '/Users/aoriekhov/.config/ghost-complete/shell/init.zsh' ]]; then
@@ -7,6 +8,7 @@ else
   echo "ghost-complete: run 'ghost-complete install' to restore it" >&2
 fi
 # <<< ghost-complete initialize <<<
+fi
 # https://jdhao.github.io/2021/03/24/zsh_history_setup/
 # history setup
 HISTFILE=$HOME/.zsh_history
