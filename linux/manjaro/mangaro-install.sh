@@ -48,7 +48,8 @@ yay -S pyenv
 
 # terminal
 yay -S tilix
-brew install sheldon
+yay -S sheldon
+yay -S zoxide
 yay -S starship
 yay -S micro
 yay -S bat
