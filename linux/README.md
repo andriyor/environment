@@ -6,6 +6,13 @@ stow linux
 ln -s ~/git/personal/environment/settings.json ~/.config/Code\ -\ Insiders/User/settings.json
 ```
 
+Zed from Flatpak reads its config from its own folder, so link it to the shared files:
+
+```shell
+mkdir -p ~/.var/app/dev.zed.Zed/config/zed
+ln -s ~/git/personal/environment/common/.config/zed/{settings,keymap}.json ~/.var/app/dev.zed.Zed/config/zed/
+```
+
 ## Distro
 
 [Manjaro](https://manjaro.org/)
